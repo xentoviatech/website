@@ -15,6 +15,8 @@
     },
     "linkedin": "https://www.linkedin.com/company/xentovia-ai",
     "copyright": "© 2026 Xentovia Tech Private Limited. All rights reserved.",
+    "entity": "Xentovia Tech Private Limited · CIN U62011KA2026PTC216822 · GSTIN 29AAACX6245R1ZH · Udyam UDYAM-KR-03-0736755 (MSME)",
+    "address": "Plot 77, BHIVE Premium Whitefield Campus, 6th Road, near JBR Tech Park, Whitefield, Bengaluru, Karnataka 560066",
     "columns": [
       {
         "title": "Platforms",
@@ -48,7 +50,7 @@
         "links": [
           {
             "label": "About",
-            "href": "/#company"
+            "href": "/about/"
           },
           {
             "label": "Blog",
@@ -78,6 +80,10 @@
           {
             "label": "DPA",
             "href": "/dpa/"
+          },
+          {
+            "label": "Security & data",
+            "href": "/security/"
           }
         ]
       }
@@ -181,6 +187,8 @@
     "dpa/index.html": {},
     "privacy/index.html": {},
     "research/index.html": {},
+    "about/index.html": {},
+    "security/index.html": {},
     "terms/index.html": {},
     "solutions/healthcare/index.html": {
       "active": "healthcare"
