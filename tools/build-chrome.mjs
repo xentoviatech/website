@@ -153,6 +153,8 @@ export function renderFooter() {
     PHONE_DISPLAY: esc(f.phone.display),
     WHATSAPP: esc(f.phone.whatsapp),
     COPYRIGHT: esc(f.copyright).replace('©', '&copy;'),
+    ENTITY: f.entity.split(' · ').map((part) => `<span class="whitespace-nowrap">${esc(part)}</span>`).join(' &middot; '),
+    ADDRESS: esc(f.address),
     COLUMNS: indent(columns.flat(), '      '),
   });
 }
