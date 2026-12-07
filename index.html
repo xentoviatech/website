@@ -666,6 +666,11 @@ section .lead{font-size:19px;max-width:36em;margin:20px 0 56px}
 .p.main .unit{margin-top:auto;border-top-color:rgba(255,255,255,.15)}
 .p.main .unit b{color:var(--lilac)}
 .p.ops{grid-column:2/4;display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}
+.p .ph{display:block;margin:-36px -36px 24px;border-radius:14px 14px 0 0;overflow:hidden}
+.p .ph picture{display:block}
+.p .ph img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.p.main .ph{display:grid;gap:2px}
+.p.main .ph img{aspect-ratio:12/5;object-position:50% 35%}
 .p.ops .self{font-family:'Liberation Serif',serif;font-size:26px;color:var(--navy);line-height:1.25}
 
 /* proof */
@@ -866,13 +871,14 @@ dd a{color:var(--lilac)}
   <p class="lead">Priced on work done at volume, not on seats.</p>
   <div class="pgrid">
     <div class="p main">
+      <div class="ph"><picture><source srcset="/assets/images/home/calls.webp" type="image/webp"><img src="/assets/images/home/calls.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="Receptionist at a resort front desk greeting a guest"></picture><picture><source srcset="/assets/images/home/whatsapp.webp" type="image/webp"><img src="/assets/images/home/whatsapp.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="Salesperson smiling as she replies to a message on her phone"></picture></div>
       <h3>Front Desk</h3>
       <p>One agent that answers every channel your customers use, books and qualifies, and hands over with the full conversation.</p>
       <div class="chans"><span>Voice</span><span>WhatsApp</span><span>Web chat</span><span>Video</span><span>Multilingual</span></div>
       <div class="unit"><b>Priced per conversation handled</b></div>
     </div>
-    <div class="p"><h3>Document AI</h3><p>Invoices, forms, handwritten registers and dictation become checked, structured data. Every field links to where it was read.</p><div class="unit"><b>Per document</b></div></div>
-    <div class="p"><h3>Vision AI</h3><p>Your existing cameras detect, count and keep a tamper-evident record.</p><div class="unit"><b>Per camera, per month</b></div></div>
+    <div class="p"><div class="ph"><picture><source srcset="/assets/images/home/documents.webp" type="image/webp"><img src="/assets/images/home/documents.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="Hand holding a phone over a stack of printed invoices on a desk"></picture></div><h3>Document AI</h3><p>Invoices, forms, handwritten registers and dictation become checked, structured data. Every field links to where it was read.</p><div class="unit"><b>Per document</b></div></div>
+    <div class="p"><div class="ph"><picture><source srcset="/assets/images/home/camera.webp" type="image/webp"><img src="/assets/images/home/camera.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="Security camera overlooking trucks in a stone quarry yard"></picture></div><h3>Vision AI</h3><p>Your existing cameras detect, count and keep a tamper-evident record.</p><div class="unit"><b>Per camera, per month</b></div></div>
     <div class="p ops">
       <div><h3>Business Ops</h3><p>HR letters with e-sign, hiring and expenses. Staff ask in plain words instead of learning new screens.</p><div class="unit"><b>Per employee, per month</b></div></div>
       <p class="self">We run Xentovia's own hiring, HR and accounts on it.</p>
