@@ -17,6 +17,7 @@ these files, never the `<nav>`, `<footer>` or post body inside a page:
 | `footer.html` | Site footer |
 | `chrome.css` | `.nav-blur`, `.cta-primary`, mobile-menu, sub-nav and footer rules |
 | `blog-post.html` | Blog post page template |
+| `seo.config.json` | Company facts for JSON-LD, each indexable page's breadcrumb name, type and llms.txt section |
 | `../content/blog/*.md` | One file per post: front matter + markdown body |
 
 ## Regenerating
@@ -24,10 +25,12 @@ these files, never the `<nav>`, `<footer>` or post body inside a page:
 ```sh
 npm ci                               # once: pinned Tailwind 3.4 build tooling (devDependencies)
 node tools/build-chrome.mjs          # write nav + footer into every page
-node tools/build-blog.mjs            # write post pages, /blog/ and sitemap.xml
+node tools/build-blog.mjs            # write post pages and /blog/
+node tools/build-seo.mjs             # JSON-LD + canonical in every page, sitemap.xml, llms.txt
 node tools/build-css.mjs             # compile Tailwind CSS for every page's classes
 node tools/build-chrome.mjs --check  # exit 1 if any page is stale (runs in CI)
 node tools/build-blog.mjs --check    # exit 1 if any blog output is stale (runs in CI)
+node tools/build-seo.mjs --check     # exit 1 if any seo output is stale (runs in CI)
 node tools/build-css.mjs --check     # exit 1 if a class has no compiled CSS (runs in CI)
 ```
 
@@ -42,16 +45,20 @@ unstyled; CI refuses to deploy until it has been run.
 creates already has the current nav and footer in it. Running either script alone
 leaves the site consistent.
 
-Both only rewrite the regions between their markers — `nav:start`/`nav:end`,
-`footer:start`/`footer:end`, `chrome:start`/`chrome:end`, `posts:start`/`posts:end`
-(plus the `has-subnav` class on `<body>`). Everything else is untouched, so pages
+They only rewrite the regions between their markers — `nav:start`/`nav:end`,
+`footer:start`/`footer:end`, `chrome:start`/`chrome:end`, `posts:start`/`posts:end`,
+`seo:start`/`seo:end` (plus the `has-subnav` class on `<body>`). Everything else is untouched, so pages
 stay fully self-contained and GitHub Pages still deploys the repo as-is.
 
 ## Adding a page or a product
 
 - **New page** — paste the three marker pairs where the nav, footer and CSS belong,
   plus the two-line `tailwind:site` block (copy it from any page) as the last thing in
-  `<head>`, add the path to `pages` in `chrome.config.json`, run the scripts.
+  `<head>`, add the path to `pages` in `chrome.config.json` and a `name` for it in
+  `seo.config.json` (`build-seo.mjs` refuses an indexable page without one), run the
+  scripts. Every page in `chrome.config.json` is indexable and goes into
+  `sitemap.xml` and `llms.txt`; a page that must stay out of search (business cards,
+  print sheets) carries `noindex` and stays out of `chrome.config.json`.
 - **New product** — add an entry to `solutions`. It appears in the nav dropdown *and*
   the footer's Solutions column on every page at once. `group` (`Products` /
   `By Industry`) prints a heading whenever it changes, so keep entries of the same
@@ -89,9 +96,10 @@ staging a release rather than publishing everything at once.
 
 Then run `node tools/build-blog.mjs` (and `node tools/build-css.mjs` if the post uses a
 Tailwind class no other page does). It writes the post page, rebuilds the card
-grid and tag filter on `/blog/`, regenerates `sitemap.xml`, and picks the three
+grid and tag filter on `/blog/`, and picks the three
 related posts at the foot of each page by shared tags. Blog pages do not need an
-entry in `chrome.config.json` — `build-chrome.mjs` discovers them on disk.
+entry in `chrome.config.json` — `build-chrome.mjs` discovers them on disk. Then
+run `node tools/build-seo.mjs`, which adds the post to `sitemap.xml` and `llms.txt`.
 
 **Keep tags to the established vocabulary.** The filter chips on `/blog/` are
 generated from them, so a one-off tag becomes a chip matching a single post.

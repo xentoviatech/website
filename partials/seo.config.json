@@ -1,0 +1,66 @@
+{
+  "$comment": "Single source of truth for the structured data (JSON-LD), canonical links, sitemap.xml and llms.txt. Edit this file, then run `node tools/build-seo.mjs`. CI fails if any output is out of sync. Company facts here are the only ones the site states to machines: no founders, headcount, customers, ratings or prices.",
+  "organization": {
+    "name": "Xentovia AI",
+    "alternateName": "Xentovia",
+    "legalName": "Xentovia Tech Private Limited",
+    "logo": {
+      "path": "/favicon.png",
+      "width": 511,
+      "height": 511
+    },
+    "foundingDate": "2026-02-25",
+    "address": {
+      "addressLocality": "Bengaluru",
+      "addressRegion": "Karnataka",
+      "addressCountry": "IN"
+    },
+    "telephone": "+91-80-6553-5500",
+    "contactPoint": {
+      "contactType": "sales",
+      "availableLanguage": [
+        "English",
+        "Hindi",
+        "Arabic"
+      ]
+    },
+    "sameAs": [
+      "https://www.linkedin.com/company/xentovia-ai",
+      "https://www.youtube.com/@xentovia",
+      "https://www.crunchbase.com/organization/xentovia-ai"
+    ]
+  },
+  "llms": {
+    "title": "Xentovia AI",
+    "summaryFrom": [
+      "about/index.html",
+      "index.html"
+    ],
+    "sections": [
+      "Products",
+      "Solutions",
+      "Company",
+      "Blog"
+    ]
+  },
+  "pages": {
+    "index.html": { "name": "Home" },
+    "blog/index.html": { "name": "Blog", "type": "CollectionPage", "section": "Blog" },
+    "about/index.html": { "name": "About", "type": "AboutPage", "section": "Company" },
+    "security/index.html": { "name": "Security", "section": "Company" },
+    "research/index.html": { "name": "Research", "section": "Company" },
+    "careers/index.html": { "name": "Careers", "section": "Company" },
+    "privacy/index.html": { "name": "Privacy Policy", "section": "Company" },
+    "terms/index.html": { "name": "Terms of Service", "section": "Company" },
+    "dpa/index.html": { "name": "Data Processing Agreement", "section": "Company" },
+    "solutions/healthcare/index.html": { "name": "Healthcare", "section": "Solutions" },
+    "solutions/insurance/index.html": { "name": "Insurance", "section": "Solutions" },
+    "solutions/manufacturing/index.html": { "name": "Manufacturing", "section": "Solutions" },
+    "solutions/mortgage/index.html": { "name": "Mortgage & Lending", "section": "Solutions" },
+    "xentovox/index.html": { "name": "XentoVoX", "section": "Products", "product": "SoftwareApplication" },
+    "xentoaxar/index.html": { "name": "XentoAxar", "section": "Products", "product": "SoftwareApplication" },
+    "xentoscribe/index.html": { "name": "XentoScribe", "section": "Products", "product": "SoftwareApplication" },
+    "simplimpex/index.html": { "name": "SimplImpex AI", "section": "Products", "product": "SoftwareApplication" },
+    "solutions/xentostay/index.html": { "name": "XentoStay", "section": "Products", "product": "SoftwareApplication" }
+  }
+}

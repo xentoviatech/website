@@ -2,14 +2,16 @@
 /**
  * Builds the blog from markdown.
  *
- *   node tools/build-blog.mjs           write post pages, the blog index and the sitemap
+ *   node tools/build-blog.mjs           write post pages and the blog index
  *   node tools/build-blog.mjs --check   fail (exit 1) if any output is out of sync
  *
  * One post is one file: content/blog/<slug>.md. Front matter carries the metadata,
  * the body is markdown (raw HTML blocks pass through untouched, which is how the
  * illustrated posts keep their custom layout). Everything downstream — the page, its
- * card on /blog/, the related-post links, the tag filter, the sitemap entry — is
- * derived from that one file, so a post is never half-published.
+ * card on /blog/, the related-post links, the tag filter — is derived from that
+ * one file, so a post is never half-published. Its sitemap and llms.txt entries,
+ * and the seo block in its <head>, come from tools/build-seo.mjs (imported here
+ * for the block; run it after this for sitemap.xml and llms.txt).
  *
  * The nav, footer and chrome CSS come from tools/build-chrome.mjs, which this
  * imports; running either script alone leaves the site consistent. Posts link the
@@ -20,6 +22,7 @@ import { readFileSync, writeFileSync, readdirSync, mkdirSync, existsSync } from 
 import { join } from 'node:path';
 import { ROOT, config, esc, fill, indent, applyChrome, stripComment, replaceRegion } from './build-chrome.mjs';
 import { stylesheetHref } from './build-css.mjs';
+import { applySeo, blogPostingNode } from './build-seo.mjs';
 
 const SITE = (config.site || '').replace(/\/$/, '');
 const CONTENT_DIR = join(ROOT, 'content/blog');
@@ -211,7 +214,7 @@ function loadPosts() {
       slug,
       url: `/blog/${slug}/`,
       // A `custom` post is hand-built HTML with its own layout and stylesheet. It is
-      // still indexed, related and sitemapped from here — only its page is not written.
+      // still indexed and related from here (and sitemapped by tools/build-seo.mjs) — only its page is not written.
       custom: Boolean(data.custom),
       title: data.title,
       description: data.description,
@@ -289,23 +292,7 @@ function renderRelated(post, posts) {
 
 function renderPost(post, posts, template) {
   const canonical = `${SITE}${post.url}`;
-  const jsonld = JSON.stringify({
-    '@context': 'https://schema.org',
-    '@type': 'BlogPosting',
-    headline: post.title,
-    description: post.description,
-    datePublished: post.date,
-    dateModified: post.date,
-    mainEntityOfPage: canonical,
-    url: canonical,
-    keywords: post.tags.join(', '),
-    author: { '@type': 'Organization', name: 'Xentovia Tech' },
-    publisher: {
-      '@type': 'Organization',
-      name: 'Xentovia Tech',
-      logo: { '@type': 'ImageObject', url: `${SITE}/favicon.png` },
-    },
-  }, null, 2);
+  const jsonld = JSON.stringify(blogPostingNode({ ...post, url: canonical }), null, 2);
 
   const html = fill(template, {
     TAILWIND_CSS: stylesheetHref('site'),
@@ -326,7 +313,8 @@ function renderPost(post, posts, template) {
     JSONLD: jsonld,
   });
 
-  return applyChrome(html, {}, `blog/${post.slug}/index.html`);
+  const file = `blog/${post.slug}/index.html`;
+  return applySeo(applyChrome(html, {}, file), file);
 }
 
 // ── Blog index ────────────────────────────────────────────────────────────────
@@ -382,34 +370,6 @@ function renderIndex(posts) {
   ].join('\n');
 }
 
-// ── Sitemap ───────────────────────────────────────────────────────────────────
-
-function renderSitemap(posts) {
-  const urls = [];
-  const seen = new Set();
-  const add = (loc, lastmod) => {
-    if (seen.has(loc)) return;
-    seen.add(loc);
-    urls.push({ loc, lastmod });
-  };
-
-  for (const file of Object.keys(config.pages)) {
-    add(SITE + '/' + file.replace(/(^|\/)index\.html$/, '$1').replace(/^\/*/, ''), null);
-  }
-  for (const p of posts) add(SITE + p.url, p.date);
-
-  const body = urls.map(({ loc, lastmod }) =>
-    ['  <url>', `    <loc>${esc(loc)}</loc>`, ...(lastmod ? [`    <lastmod>${lastmod}</lastmod>`] : []), '  </url>'].join('\n'),
-  );
-  return [
-    '<?xml version="1.0" encoding="UTF-8"?>',
-    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-    ...body,
-    '</urlset>',
-    '',
-  ].join('\n');
-}
-
 // ── Main ──────────────────────────────────────────────────────────────────────
 
 function main() {
@@ -428,7 +388,6 @@ function main() {
   const indexFile = 'blog/index.html';
   const indexHtml = readFileSync(join(ROOT, indexFile), 'utf8');
   outputs.set(indexFile, replaceRegion(indexHtml, POSTS_START, POSTS_END, renderIndex(posts), indexFile));
-  outputs.set('sitemap.xml', renderSitemap(posts));
 
   const stale = [];
   for (const [file, content] of outputs) {
@@ -454,7 +413,7 @@ function main() {
     console.error('\nRun `node tools/build-blog.mjs` and commit the result.');
     process.exit(1);
   }
-  console.log(checkOnly ? `Blog in sync: ${posts.length} posts.` : `Wrote ${posts.length} posts, the blog index and sitemap.xml.`);
+  console.log(checkOnly ? `Blog in sync: ${posts.length} posts.` : `Wrote ${posts.length} posts and the blog index.`);
 }
 
 main();

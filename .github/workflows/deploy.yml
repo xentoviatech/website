@@ -21,6 +21,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Full history: build-seo.mjs dates each sitemap entry by its last commit.
+          fetch-depth: 0
 
       - uses: actions/setup-node@v4
         with:
@@ -38,6 +41,9 @@ jobs:
 
       - name: Verify the compiled Tailwind CSS matches every page's classes
         run: node tools/build-css.mjs --check
+
+      - name: Verify structured data, canonicals, sitemap.xml and llms.txt are in sync
+        run: node tools/build-seo.mjs --check
 
       - name: Verify every internal link and asset resolves
         run: node tools/check-links.mjs

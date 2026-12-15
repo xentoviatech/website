@@ -6,8 +6,8 @@
     "node": ">=22"
   },
   "scripts": {
-    "build": "node tools/build-chrome.mjs && node tools/build-blog.mjs && node tools/build-css.mjs",
-    "check": "node tools/build-chrome.mjs --check && node tools/build-blog.mjs --check && node tools/build-css.mjs --check && node tools/check-links.mjs"
+    "build": "node tools/build-chrome.mjs && node tools/build-blog.mjs && node tools/build-seo.mjs && node tools/build-css.mjs",
+    "check": "node tools/build-chrome.mjs --check && node tools/build-blog.mjs --check && node tools/build-seo.mjs --check && node tools/build-css.mjs --check && node tools/check-links.mjs"
   },
   "devDependencies": {
     "autoprefixer": "10.4.20",
