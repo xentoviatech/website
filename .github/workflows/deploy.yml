@@ -52,7 +52,7 @@ jobs:
         run: >-
           rsync -a ./ _site/
           --exclude=/_site --exclude=/.git --exclude=/.github --exclude='/*.md'
-          --exclude=/content --exclude=/tools --exclude=/partials --exclude=/test-results
+          --exclude=/content --exclude=/docs --exclude=/tools --exclude=/partials --exclude=/test-results
           --exclude=/node_modules --exclude=/package.json --exclude=/package-lock.json
 
       - name: Setup Pages
