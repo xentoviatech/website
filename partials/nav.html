@@ -62,10 +62,9 @@
   /* The nav is self-sufficient: it renders its own icons and needs nothing from the
      page. Hide-on-scroll is decorative — the menu is <details> and works without JS. */
   (function () {
-    if (window.lucide) {
-      lucide.createIcons();
-      addEventListener('DOMContentLoaded', function () { lucide.createIcons(); });
-    }
+    /* Lucide loads with `defer`, so it exists only once the document is parsed:
+       deferred scripts run just before DOMContentLoaded. */
+    addEventListener('DOMContentLoaded', function () { if (window.lucide) lucide.createIcons(); });
     var root = document.documentElement, last = 0;
     function mark() { root.classList.toggle('nav-scrolled', window.scrollY > 8); }
     mark();

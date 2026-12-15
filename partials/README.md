@@ -22,11 +22,21 @@ these files, never the `<nav>`, `<footer>` or post body inside a page:
 ## Regenerating
 
 ```sh
+npm ci                               # once: pinned Tailwind 3.4 build tooling (devDependencies)
 node tools/build-chrome.mjs          # write nav + footer into every page
 node tools/build-blog.mjs            # write post pages, /blog/ and sitemap.xml
+node tools/build-css.mjs             # compile Tailwind CSS for every page's classes
 node tools/build-chrome.mjs --check  # exit 1 if any page is stale (runs in CI)
 node tools/build-blog.mjs --check    # exit 1 if any blog output is stale (runs in CI)
+node tools/build-css.mjs --check     # exit 1 if a class has no compiled CSS (runs in CI)
 ```
+
+Run them in that order (`npm run build` does). Tailwind is compiled ahead of time
+(no Play CDN): a page links `/assets/css/tw-<hash>.css` under a `tailwind:<config>`
+marker at the end of `<head>`, and the theme lives in `tools/tailwind/<config>.config.cjs`
+(brand palette merged in by `tools/tailwind/brand.cjs`). **Any edit that adds a
+Tailwind class to a page needs `node tools/build-css.mjs`**, or the class renders
+unstyled; CI refuses to deploy until it has been run.
 
 `build-blog.mjs` imports the rendering half of `build-chrome.mjs`, so a post it
 creates already has the current nav and footer in it. Running either script alone
@@ -40,7 +50,8 @@ stay fully self-contained and GitHub Pages still deploys the repo as-is.
 ## Adding a page or a product
 
 - **New page** — paste the three marker pairs where the nav, footer and CSS belong,
-  add the path to `pages` in `chrome.config.json`, run the script.
+  plus the two-line `tailwind:site` block (copy it from any page) as the last thing in
+  `<head>`, add the path to `pages` in `chrome.config.json`, run the scripts.
 - **New product** — add an entry to `solutions`. It appears in the nav dropdown *and*
   the footer's Solutions column on every page at once. `group` (`Products` /
   `By Industry`) prints a heading whenever it changes, so keep entries of the same
@@ -76,7 +87,8 @@ Body in markdown.
 `draft: true` keeps a post out of the build entirely — that is the switch for
 staging a release rather than publishing everything at once.
 
-Then run `node tools/build-blog.mjs`. It writes the post page, rebuilds the card
+Then run `node tools/build-blog.mjs` (and `node tools/build-css.mjs` if the post uses a
+Tailwind class no other page does). It writes the post page, rebuilds the card
 grid and tag filter on `/blog/`, regenerates `sitemap.xml`, and picks the three
 related posts at the foot of each page by shared tags. Blog pages do not need an
 entry in `chrome.config.json` — `build-chrome.mjs` discovers them on disk.

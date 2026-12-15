@@ -52,5 +52,17 @@
   </div>
 </footer>
 
-<!-- Engage Web Chat — Xentovia workspace embed key, origins scoped to xentovia.ai -->
-<script src="https://app.xentovia.ai/api/engage/t/esk_RvPqUV0zg5Ura-dUeYDLGw0MpryTKXgVlqMH_00Sau4/crm/static/engage-widget.js"></script>
+<!-- Engage Web Chat — Xentovia workspace embed key, origins scoped to xentovia.ai.
+     Injected once the page has loaded and gone idle: the widget's start-up is one long
+     main-thread task, and nothing on the page needs it before then. -->
+<script>
+  addEventListener('load', function () {
+    function add() {
+      var s = document.createElement('script');
+      s.src = 'https://app.xentovia.ai/api/engage/t/esk_RvPqUV0zg5Ura-dUeYDLGw0MpryTKXgVlqMH_00Sau4/crm/static/engage-widget.js';
+      document.body.appendChild(s);
+    }
+    if ('requestIdleCallback' in window) requestIdleCallback(add, { timeout: 2000 });
+    else setTimeout(add, 2000);
+  });
+</script>

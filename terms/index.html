@@ -11,30 +11,13 @@
   <link rel="icon" type="image/png" href="/favicon.png">
   <link rel="apple-touch-icon" href="/favicon.png">
 
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: { inter: ['Inter', 'system-ui', 'sans-serif'] },
-          colors: {
-            space: { 950: '#13296B', 900: '#13296B', 800: '#0E2059', 700: '#0E2059' },
-            accent: { 400: '#C9A6D6', 500: '#6B2178', 600: '#571A62' },
-            glow: { purple: '#6B2178', blue: '#C9A6D6', cyan: '#C9A6D6' }
-          }
-        }
-      }
-    }
-  </script>
-
   <!-- Inter Font -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 
   <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <script defer src="https://unpkg.com/lucide@1.92.0/dist/umd/lucide.js" integrity="sha384-eDG8PnMyvBTHtl9n1w4QLhm4kt7MYjtHGBcAJPyEmvl3u87hgJBLmKboW74z9ecE" crossorigin="anonymous"></script>
 
   <style>
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
@@ -219,7 +202,8 @@ html:has(body.has-subnav) { scroll-padding-top: 7.75rem; }
 /* chrome:end */
   </style>
   <link rel="stylesheet" href="/assets/brand/brand.css">
-  <script src="/assets/brand/tailwind-brand.js"></script>
+  <!-- tailwind:site — compiled by tools/build-css.mjs from tools/tailwind/site.config.cjs, do not edit -->
+  <link rel="stylesheet" href="/assets/css/tw-4de84433.css">
 </head>
 
 <body class="font-inter antialiased">
@@ -362,10 +346,9 @@ html:has(body.has-subnav) { scroll-padding-top: 7.75rem; }
   /* The nav is self-sufficient: it renders its own icons and needs nothing from the
      page. Hide-on-scroll is decorative — the menu is <details> and works without JS. */
   (function () {
-    if (window.lucide) {
-      lucide.createIcons();
-      addEventListener('DOMContentLoaded', function () { lucide.createIcons(); });
-    }
+    /* Lucide loads with `defer`, so it exists only once the document is parsed:
+       deferred scripts run just before DOMContentLoaded. */
+    addEventListener('DOMContentLoaded', function () { if (window.lucide) lucide.createIcons(); });
     var root = document.documentElement, last = 0;
     function mark() { root.classList.toggle('nav-scrolled', window.scrollY > 8); }
     mark();
@@ -677,12 +660,24 @@ html:has(body.has-subnav) { scroll-padding-top: 7.75rem; }
   </div>
 </footer>
 
-<!-- Engage Web Chat — Xentovia workspace embed key, origins scoped to xentovia.ai -->
-<script src="https://app.xentovia.ai/api/engage/t/esk_RvPqUV0zg5Ura-dUeYDLGw0MpryTKXgVlqMH_00Sau4/crm/static/engage-widget.js"></script>
+<!-- Engage Web Chat — Xentovia workspace embed key, origins scoped to xentovia.ai.
+     Injected once the page has loaded and gone idle: the widget's start-up is one long
+     main-thread task, and nothing on the page needs it before then. -->
+<script>
+  addEventListener('load', function () {
+    function add() {
+      var s = document.createElement('script');
+      s.src = 'https://app.xentovia.ai/api/engage/t/esk_RvPqUV0zg5Ura-dUeYDLGw0MpryTKXgVlqMH_00Sau4/crm/static/engage-widget.js';
+      document.body.appendChild(s);
+    }
+    if ('requestIdleCallback' in window) requestIdleCallback(add, { timeout: 2000 });
+    else setTimeout(add, 2000);
+  });
+</script>
 <!-- footer:end -->
 
   <script>
-    lucide.createIcons();
+    addEventListener('DOMContentLoaded', function () { lucide.createIcons(); });  // lucide loads with defer
   </script>
 
 </body>

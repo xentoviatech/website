@@ -2,9 +2,11 @@
  * Xentovia brand tokens — the single source for colour and heading type on xentovia.ai.
  * Source of truth: xv-platform docs/brand/xentovia/BRAND.md.
  *
- * Every page links this file last in <head>, so these rules win over page styles of
- * equal specificity. Page CSS refers to the tokens (var(--xv-…)); Tailwind utility
- * classes get the same palette from /assets/brand/tailwind-brand.js — keep the two in step.
+ * Every page links this file at the end of <head>, after its own <style> blocks and
+ * just before the compiled Tailwind CSS (which, like the Play CDN's injected <style>
+ * before it, comes last), so these rules win over page styles of equal specificity. Page CSS refers to the tokens (var(--xv-…)); Tailwind utility
+ * classes get the same palette from tools/tailwind/brand.cjs (compiled into /assets/css/ by
+ * tools/build-css.mjs) — keep the two in step.
  *
  * Solid colours only: no gradients, gradient text or glows.
  */

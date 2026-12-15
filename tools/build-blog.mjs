@@ -12,11 +12,14 @@
  * derived from that one file, so a post is never half-published.
  *
  * The nav, footer and chrome CSS come from tools/build-chrome.mjs, which this
- * imports; running either script alone leaves the site consistent.
+ * imports; running either script alone leaves the site consistent. Posts link the
+ * `site` stylesheet compiled by tools/build-css.mjs — run that after this when a
+ * post brings a Tailwind class no other page uses yet (its --check catches it).
  */
 import { readFileSync, writeFileSync, readdirSync, mkdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT, config, esc, fill, indent, applyChrome, stripComment, replaceRegion } from './build-chrome.mjs';
+import { stylesheetHref } from './build-css.mjs';
 
 const SITE = (config.site || '').replace(/\/$/, '');
 const CONTENT_DIR = join(ROOT, 'content/blog');
@@ -305,6 +308,7 @@ function renderPost(post, posts, template) {
   }, null, 2);
 
   const html = fill(template, {
+    TAILWIND_CSS: stylesheetHref('site'),
     TITLE: esc(post.title),
     TITLE_HTML: titleHtml(post),
     DESCRIPTION: esc(post.description),
