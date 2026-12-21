@@ -60,9 +60,25 @@ export function listPages() {
   return pages;
 }
 
+const NAV_ICONS = {
+  'phone-call': '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/><path d="M14.05 2a9 9 0 0 1 8 7.94"/><path d="M14.05 6A5 5 0 0 1 18 10"/>',
+  'file-text': '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/>',
+  'scan-eye': '<path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="1"/><path d="M18.944 12.33a1 1 0 0 0 0-.66 7.5 7.5 0 0 0-13.888 0 1 1 0 0 0 0 .66 7.5 7.5 0 0 0 13.888 0"/>',
+  briefcase: '<path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/>',
+  mic: '<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/>',
+  ship: '<path d="M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1 .6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M19.38 20A11.6 11.6 0 0 0 21 14l-9-4-9 4c0 2.9.94 5.34 2.81 7.76"/><path d="M19 13V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6"/><path d="M12 10v4"/><path d="M12 2v3"/>',
+  hotel: '<path d="M10 22v-6.57"/><path d="M12 11h.01"/><path d="M12 7h.01"/><path d="M14 15.43V22"/><path d="M15 16a5 5 0 0 0-6 0"/><path d="M16 11h.01"/><path d="M16 7h.01"/><path d="M8 11h.01"/><path d="M8 7h.01"/><rect x="4" y="2" width="16" height="20" rx="2"/>',
+};
+
+function renderIcon(name, cls) {
+  const body = NAV_ICONS[name];
+  if (!body) return `<i data-lucide="${esc(name)}" class="${cls}"></i>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="${cls}">${body}</svg>`;
+}
+
 export function renderNav(page) {
   const link = (l, cls) => `<a href="${esc(l.href)}" class="${cls}">${esc(l.label)}</a>`;
-  const deskCls = 'text-sm text-slate-400 hover:text-white transition-colors';
+  const deskCls = 'text-sm text-slate-400 hover:text-white transition-colors whitespace-nowrap';
   const mobCls = 'block text-sm text-slate-400 hover:text-white py-2';
 
   /** Emit a group heading whenever `group` changes, so products read as products. */
@@ -80,7 +96,7 @@ export function renderNav(page) {
       ...heading(s, i, 'px-2.5 pt-2 pb-1'),
       `<a href="${esc(s.href)}" class="${wrap}"${current ? ' aria-current="page"' : ''}>`,
       `  <div class="w-8 h-8 rounded-lg flex items-center justify-center bg-${s.color}-500/10 border border-${s.color}-500/20 flex-shrink-0 mt-0.5">`,
-      `    <i data-lucide="${esc(s.icon)}" class="w-4 h-4 text-${s.color}-400"></i>`,
+      `    ${renderIcon(s.icon, `w-4 h-4 text-${s.color}-400`)}`,
       '  </div>',
       '  <div class="min-w-0">',
       `    <p class="text-sm font-semibold text-white">${esc(s.title)}</p>`,

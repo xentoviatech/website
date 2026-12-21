@@ -33,10 +33,7 @@
   <!-- Inter Font -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-
-  <!-- Lucide Icons -->
-  <script defer src="https://unpkg.com/lucide@1.92.0/dist/umd/lucide.js" integrity="sha384-eDG8PnMyvBTHtl9n1w4QLhm4kt7MYjtHGBcAJPyEmvl3u87hgJBLmKboW74z9ecE" crossorigin="anonymous"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <style>
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
@@ -53,246 +50,19 @@
     ::-webkit-scrollbar-track { background: var(--xv-navy); }
     ::-webkit-scrollbar-thumb { background: var(--xv-purple); border-radius: 3px; }
 
-    /* ── Moving Glow Orbs ── */
-    @keyframes glowMove {
-      0%, 100% { transform: translate(0, 0) scale(1); }
-      25% { transform: translate(30vw, -15vh) scale(1.2); }
-      50% { transform: translate(-10vw, 25vh) scale(0.8); }
-      75% { transform: translate(-25vw, -10vh) scale(1.1); }
-    }
-    @keyframes glowMove2 {
-      0%, 100% { transform: translate(0, 0) scale(1); }
-      25% { transform: translate(-20vw, 20vh) scale(0.9); }
-      50% { transform: translate(25vw, -10vh) scale(1.3); }
-      75% { transform: translate(10vw, 15vh) scale(1); }
-    }
-    @keyframes glowMove3 {
-      0%, 100% { transform: translate(0, 0) scale(1); }
-      33% { transform: translate(15vw, 10vh) scale(1.1); }
-      66% { transform: translate(-20vw, -20vh) scale(0.9); }
-    }
-
-    .glow-orb {
-      position: fixed;
-      border-radius: 50%;
-      filter: blur(120px);
-      pointer-events: none;
-      z-index: 0;
-      will-change: transform;
-    }
-    .glow-orb-1 {
-      width: 600px; height: 600px;
-      background: none;
-      top: -10%; left: -5%;
-      animation: glowMove 15s ease-in-out infinite;
-    }
-    .glow-orb-2 {
-      width: 500px; height: 500px;
-      background: none;
-      top: 40%; right: -10%;
-      animation: glowMove2 18s ease-in-out infinite;
-    }
-    .glow-orb-3 {
-      width: 450px; height: 450px;
-      background: none;
-      bottom: -5%; left: 30%;
-      animation: glowMove3 20s ease-in-out infinite;
-    }
-
-    /* ── Particle Field ── */
-    @keyframes particleDrift {
-      0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
-      10% { opacity: 1; }
-      90% { opacity: 1; }
-      100% { transform: translateY(-100vh) rotate(720deg); opacity: 0; }
-    }
-
-    .particle-field {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      overflow: hidden;
-    }
-    .particle {
-      position: absolute;
-      width: 2px; height: 2px;
-      background: rgba(var(--xv-lilac-rgb), 0.6);
-      border-radius: 50%;
-      animation: particleDrift linear infinite;
-    }
-
-    /* ── Entrance Animations ── */
-    @keyframes fadeInUp {
-      from { opacity: 0; transform: translateY(30px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes float {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-12px); }
-    }
-
-    .animate-on-scroll {
-      opacity: 0;
-      transform: translateY(30px);
-      transition: opacity 0.7s ease-out, transform 0.7s ease-out;
-    }
-    .animate-on-scroll.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* ── Glass Card ── */
+    /* ── Glass panel (used by nav dropdown) ── */
     .glass {
       background: rgba(255, 255, 255, 0.03);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
       border: 1px solid rgba(255, 255, 255, 0.06);
     }
-    .glass:hover {
-      background: rgba(255, 255, 255, 0.06);
-      border-color: rgba(var(--xv-lilac-rgb), 0.2);
-    }
-
-    /* ── Bento Hover Glow ── */
-    .bento-card {
-      position: relative;
-      overflow: hidden;
-      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-    .bento-card::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      padding: 1px;
-      background: none;
-      background-size: 300% 300%;
-      opacity: 0;
-      transition: opacity 0.5s ease;
-    }
-    .bento-card:hover::before {
-      opacity: 1;
-      animation: shimmer 3s ease-in-out infinite;
-    }
-    @keyframes shimmer {
-      0%, 100% { background-position: 100% 0%; }
-      50% { background-position: 0% 100%; }
-    }
-
-    .bento-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 20px 60px -15px rgba(var(--xv-lilac-rgb), 0.15);
-    }
-
-    /* ── Icon Box ── */
-    .icon-box {
-      width: 48px; height: 48px;
-      display: flex; align-items: center; justify-content: center;
-      border-radius: 12px;
-      background: rgba(var(--xv-lilac-rgb), 0.14);
-      border: 1px solid rgba(var(--xv-lilac-rgb), 0.15);
-    }
-
-    /* ── Gradient Text ── */
-    .gradient-text {
-      color: var(--xv-lilac);
-    }
-
-    /* ── Hero Grid Lines ── */
-    .grid-bg {
-      background-image: none;
-      background-size: 60px 60px;
-    }
-
-
-    /* ── CTA Button ── */
-    .cta-primary {
-      position: relative;
-      background: var(--xv-purple);
-      overflow: hidden;
-      transition: all 0.3s ease;
-    }
-    .cta-primary::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: var(--xv-purple-hover);
-      opacity: 0;
-      transition: opacity 0.3s ease;
-    }
-    .cta-primary:hover::after { opacity: 1; }
-    .cta-primary:hover {
-      box-shadow: none;
-      transform: translateY(-2px);
-    }
-    .cta-primary span { position: relative; z-index: 1; }
 
     /* ── Section Divider ── */
     .section-divider {
       height: 1px;
       background: rgba(var(--xv-lilac-rgb), 0.22);
     }
-
-    /* ── API Tabs ── */
-    .api-tab {
-      color: #94a3b8;
-      border-bottom: 2px solid transparent;
-    }
-    .api-tab.active {
-      color: var(--xv-lilac);
-      border-bottom-color: var(--xv-purple);
-      background: rgba(var(--xv-lilac-rgb), 0.05);
-    }
-    .api-tab:hover:not(.active) {
-      color: #cbd5e1;
-      background: rgba(255, 255, 255, 0.02);
-    }
-
-    /* ── Light sections ──
-       Sections alternate navy / white / #F5F6FA. The markup inside was written for a
-       navy ground, so a light section re-points the same utilities at colours that
-       pass AA on white and on --xv-light (ratios against #F5F6FA, the harder ground):
-       navy 12.5, slate 7.9, purple 9.2, emerald 5.1, rose 5.8, amber 6.6. */
-    .xv-light { background: var(--xv-white); color: var(--xv-slate); }
-    .xv-light.xv-tint { background: var(--xv-light); }
-    .xv-light h2, .xv-light h3, .xv-light h4, .xv-light .text-white { color: var(--xv-navy); }
-    .xv-light .text-slate-300, .xv-light .text-slate-400, .xv-light .text-slate-500 { color: var(--xv-slate); }
-    .xv-light .gradient-text, .xv-light .text-brand-300, .xv-light .text-brand-400 { color: var(--xv-purple); }
-    .xv-light .text-navy-300, .xv-light .text-navy-400 { color: var(--xv-navy); }
-    .xv-light .text-emerald-300, .xv-light .text-emerald-400 { color: #047857; }
-    .xv-light .text-rose-300, .xv-light .text-rose-400 { color: #BE123C; }
-    .xv-light .text-amber-300, .xv-light .text-amber-400 { color: #92400E; }
-    .xv-light [class*="hover:text-"]:hover,
-    .xv-light .group:hover [class*="group-hover:text-"] { color: var(--xv-purple-hover); }
-
-    .xv-light .glass {
-      background: var(--xv-light);
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
-      border: 1px solid rgba(var(--xv-navy-rgb), 0.13);
-    }
-    .xv-light.xv-tint .glass { background: var(--xv-white); }
-    .xv-light .glass:hover { background: var(--xv-light); border-color: rgba(var(--xv-purple-rgb), 0.45); }
-    .xv-light.xv-tint .glass:hover { background: var(--xv-white); }
-    .xv-light .glass.border-dashed { border-style: dashed; border-color: rgba(var(--xv-navy-rgb), 0.3); }
-    .xv-light .bento-card:hover { box-shadow: 0 16px 32px -22px rgba(var(--xv-navy-rgb), 0.45); }
-    .xv-light .icon-box {
-      background: rgba(var(--xv-purple-rgb), 0.07);
-      border-color: rgba(var(--xv-purple-rgb), 0.18);
-    }
-    .xv-light .border-white\/5, .xv-light .border-white\/10 { border-color: rgba(var(--xv-navy-rgb), 0.14); }
-    .xv-light .bg-white\/5 { background-color: rgba(var(--xv-navy-rgb), 0.06); }
-
-    /* ── Status badges: exactly two, "In production" and "Available" ── */
-    .status-badge {
-      display: inline-flex; align-items: center; flex-shrink: 0;
-      font-size: 12px; line-height: 1; font-weight: 600; white-space: nowrap;
-      padding: 5px 10px; border-radius: 999px;
-      border: 1px solid var(--xv-purple);
-    }
-    .status-badge.status-prod { background: var(--xv-purple); color: var(--xv-white); }
-    .status-badge.status-avail { background: transparent; color: var(--xv-purple); }
 
     .text-balance { text-wrap: balance; }
   /* chrome:start — generated by tools/build-chrome.mjs from partials/chrome.css, do not edit */
@@ -312,6 +82,8 @@ html.nav-scrolled .nav-blur {
 }
 /* The dropdown sits over page content, so it needs an opaque base. */
 .site-nav .glass { background: var(--xv-navy-deep); }
+.nav-dropdown.open > .nav-dropdown-menu { opacity: 1; visibility: visible; }
+.nav-dropdown.open > button .nav-chevron { transform: rotate(180deg); }
 
 /* Primary CTA — defined here so the nav renders correctly on every page. */
 .cta-primary {
@@ -466,25 +238,25 @@ html:has(body.has-subnav) { scroll-padding-top: 7.75rem; }
 <body class="font-inter antialiased">
 <!-- nav:start — generated by tools/build-chrome.mjs from partials/nav.html, do not edit -->
 <nav class="site-nav nav-blur fixed top-0 left-0 right-0 z-50">
-  <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-    <a href="/" class="flex items-center -ml-2">
+  <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between gap-4">
+    <a href="/" class="flex items-center -ml-2 flex-shrink-0">
       <img src="/assets/brand/logo/xentovia-horizontal-dark.svg" alt="Xentovia — Agentic AI for Enterprise" width="160" height="52" class="h-[52px] w-auto">
     </a>
 
     <!-- Desktop -->
-    <div class="hidden md:flex items-center gap-8">
+    <div class="hidden md:flex items-center gap-4 lg:gap-8">
 
-      <div class="relative group">
-        <button type="button" class="text-sm text-slate-400 hover:text-white transition-colors flex items-center gap-1" aria-haspopup="true">
+      <div class="relative group nav-dropdown">
+        <button type="button" class="text-sm text-slate-400 hover:text-white transition-colors flex items-center gap-1 whitespace-nowrap" aria-haspopup="true" aria-expanded="false">
           Products
-          <i data-lucide="chevron-down" class="w-3.5 h-3.5 transition-transform group-hover:rotate-180"></i>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="nav-chevron w-3.5 h-3.5 transition-transform group-hover:rotate-180 group-focus-within:rotate-180"><path d="m6 9 6 6 6-6"/></svg>
         </button>
-        <div class="absolute top-full left-1/2 -translate-x-1/2 pt-3 w-[480px] opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+        <div class="nav-dropdown-menu absolute top-full left-1/2 -translate-x-1/2 pt-3 w-[480px] opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-200 z-50">
           <div class="glass rounded-2xl p-2 shadow-2xl border border-white/10 grid grid-cols-1 gap-0.5">
             <p class="px-2.5 pt-2 pb-1 text-[11px] font-semibold uppercase tracking-wider text-slate-500">Platforms</p>
             <a href="/xentovox/" class="flex items-start gap-3 p-2.5 rounded-xl hover:bg-white/5 transition-colors">
               <div class="w-8 h-8 rounded-lg flex items-center justify-center bg-brand-500/10 border border-brand-500/20 flex-shrink-0 mt-0.5">
-                <i data-lucide="phone-call" class="w-4 h-4 text-brand-400"></i>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="w-4 h-4 text-brand-400"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/><path d="M14.05 2a9 9 0 0 1 8 7.94"/><path d="M14.05 6A5 5 0 0 1 18 10"/></svg>
               </div>
               <div class="min-w-0">
                 <p class="text-sm font-semibold text-white">Front Desk agents</p>
@@ -493,7 +265,7 @@ html:has(body.has-subnav) { scroll-padding-top: 7.75rem; }
             </a>
             <a href="/xentoaxar/" class="flex items-start gap-3 p-2.5 rounded-xl hover:bg-white/5 transition-colors">
               <div class="w-8 h-8 rounded-lg flex items-center justify-center bg-brand-500/10 border border-brand-500/20 flex-shrink-0 mt-0.5">
-                <i data-lucide="file-text" class="w-4 h-4 text-brand-400"></i>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="w-4 h-4 text-brand-400"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
               </div>
               <div class="min-w-0">
                 <p class="text-sm font-semibold text-white">Document AI</p>
@@ -502,7 +274,7 @@ html:has(body.has-subnav) { scroll-padding-top: 7.75rem; }
             </a>
             <a href="/#platforms" class="flex items-start gap-3 p-2.5 rounded-xl hover:bg-white/5 transition-colors">
               <div class="w-8 h-8 rounded-lg flex items-center justify-center bg-brand-500/10 border border-brand-500/20 flex-shrink-0 mt-0.5">
-                <i data-lucide="scan-eye" class="w-4 h-4 text-brand-400"></i>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="w-4 h-4 text-brand-400"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="1"/><path d="M18.944 12.33a1 1 0 0 0 0-.66 7.5 7.5 0 0 0-13.888 0 1 1 0 0 0 0 .66 7.5 7.5 0 0 0 13.888 0"/></svg>
               </div>
               <div class="min-w-0">
                 <p class="text-sm font-semibold text-white">Vision AI</p>
@@ -511,7 +283,7 @@ html:has(body.has-subnav) { scroll-padding-top: 7.75rem; }
             </a>
             <a href="/#platforms" class="flex items-start gap-3 p-2.5 rounded-xl hover:bg-white/5 transition-colors">
               <div class="w-8 h-8 rounded-lg flex items-center justify-center bg-brand-500/10 border border-brand-500/20 flex-shrink-0 mt-0.5">
-                <i data-lucide="briefcase" class="w-4 h-4 text-brand-400"></i>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="w-4 h-4 text-brand-400"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg>
               </div>
               <div class="min-w-0">
                 <p class="text-sm font-semibold text-white">Business Ops</p>
@@ -521,7 +293,7 @@ html:has(body.has-subnav) { scroll-padding-top: 7.75rem; }
             <p class="px-2.5 pt-2 pb-1 text-[11px] font-semibold uppercase tracking-wider text-slate-500">Industry products</p>
             <a href="/xentoscribe/" class="flex items-start gap-3 p-2.5 rounded-xl hover:bg-white/5 transition-colors">
               <div class="w-8 h-8 rounded-lg flex items-center justify-center bg-brand-500/10 border border-brand-500/20 flex-shrink-0 mt-0.5">
-                <i data-lucide="mic" class="w-4 h-4 text-brand-400"></i>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="w-4 h-4 text-brand-400"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
               </div>
               <div class="min-w-0">
                 <p class="text-sm font-semibold text-white">XentoScribe</p>
@@ -530,7 +302,7 @@ html:has(body.has-subnav) { scroll-padding-top: 7.75rem; }
             </a>
             <a href="/simplimpex/" class="flex items-start gap-3 p-2.5 rounded-xl hover:bg-white/5 transition-colors">
               <div class="w-8 h-8 rounded-lg flex items-center justify-center bg-brand-500/10 border border-brand-500/20 flex-shrink-0 mt-0.5">
-                <i data-lucide="ship" class="w-4 h-4 text-brand-400"></i>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="w-4 h-4 text-brand-400"><path d="M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1 .6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M19.38 20A11.6 11.6 0 0 0 21 14l-9-4-9 4c0 2.9.94 5.34 2.81 7.76"/><path d="M19 13V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6"/><path d="M12 10v4"/><path d="M12 2v3"/></svg>
               </div>
               <div class="min-w-0">
                 <p class="text-sm font-semibold text-white">SimplImpex</p>
@@ -539,7 +311,7 @@ html:has(body.has-subnav) { scroll-padding-top: 7.75rem; }
             </a>
             <a href="/solutions/xentostay/" class="flex items-start gap-3 p-2.5 rounded-xl hover:bg-white/5 transition-colors">
               <div class="w-8 h-8 rounded-lg flex items-center justify-center bg-brand-500/10 border border-brand-500/20 flex-shrink-0 mt-0.5">
-                <i data-lucide="hotel" class="w-4 h-4 text-brand-400"></i>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="w-4 h-4 text-brand-400"><path d="M10 22v-6.57"/><path d="M12 11h.01"/><path d="M12 7h.01"/><path d="M14 15.43V22"/><path d="M15 16a5 5 0 0 0-6 0"/><path d="M16 11h.01"/><path d="M16 7h.01"/><path d="M8 11h.01"/><path d="M8 7h.01"/><rect x="4" y="2" width="16" height="20" rx="2"/></svg>
               </div>
               <div class="min-w-0">
                 <p class="text-sm font-semibold text-white">XentoStay</p>
@@ -549,14 +321,14 @@ html:has(body.has-subnav) { scroll-padding-top: 7.75rem; }
           </div>
         </div>
       </div>
-      <a href="/#security" class="text-sm text-slate-400 hover:text-white transition-colors">Security</a>
-      <a href="/research/" class="text-sm text-slate-400 hover:text-white transition-colors">Research</a>
-      <a href="/#company" class="text-sm text-slate-400 hover:text-white transition-colors">Company</a>
-      <a href="/blog/" class="text-sm text-slate-400 hover:text-white transition-colors">Blog</a>
-      <a href="/#contact" class="cta-primary cta-on-navy px-5 py-2 rounded-lg text-sm font-semibold">
+      <a href="/#security" class="text-sm text-slate-400 hover:text-white transition-colors whitespace-nowrap">Security</a>
+      <a href="/research/" class="text-sm text-slate-400 hover:text-white transition-colors whitespace-nowrap">Research</a>
+      <a href="/#company" class="text-sm text-slate-400 hover:text-white transition-colors whitespace-nowrap">Company</a>
+      <a href="/blog/" class="text-sm text-slate-400 hover:text-white transition-colors whitespace-nowrap">Blog</a>
+      <a href="/#contact" class="cta-primary cta-on-navy px-4 lg:px-5 py-2 rounded-lg text-sm font-semibold whitespace-nowrap flex-shrink-0">
         <span class="flex items-center gap-1.5">
           Book a Demo
-          <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="w-3.5 h-3.5"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
         </span>
       </a>
     </div>
@@ -564,15 +336,15 @@ html:has(body.has-subnav) { scroll-padding-top: 7.75rem; }
     <!-- Mobile -->
     <details class="site-nav-mobile md:hidden">
       <summary class="text-slate-400 hover:text-white p-2 -mr-2" role="button" aria-label="Toggle menu">
-        <i data-lucide="menu" class="w-5 h-5 site-nav-icon-open"></i>
-        <i data-lucide="x" class="w-5 h-5 site-nav-icon-close"></i>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="w-5 h-5 site-nav-icon-open"><path d="M4 12h16"/><path d="M4 6h16"/><path d="M4 18h16"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="w-5 h-5 site-nav-icon-close"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
       </summary>
       <div class="site-nav-panel px-6 pt-2 pb-5 space-y-3">
 
         <details class="group/details">
           <summary class="site-nav-submenu flex items-center justify-between py-2 text-sm text-slate-400 hover:text-white">
             <span>Products</span>
-            <i data-lucide="chevron-down" class="w-4 h-4 transition-transform group-open/details:rotate-180"></i>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="w-4 h-4 transition-transform group-open/details:rotate-180"><path d="m6 9 6 6 6-6"/></svg>
           </summary>
           <div class="pl-3 mt-1 space-y-1 border-l border-white/10">
             <p class="pt-2 pb-0.5 text-[11px] font-semibold uppercase tracking-wider text-slate-500">Platforms</p>
@@ -599,11 +371,10 @@ html:has(body.has-subnav) { scroll-padding-top: 7.75rem; }
 </nav>
 
 <script>
-  /* The nav is self-sufficient: it renders its own icons and needs nothing from the
-     page. Hide-on-scroll is decorative — the menu is <details> and works without JS. */
+  /* The nav is self-sufficient: icons are inline SVG and the mobile menu is <details>.
+     JS adds hide-on-scroll, click/Escape toggle for the desktop Products menu, and
+     initializes Lucide on subpages that still load it for body icons. */
   (function () {
-    /* Lucide loads with `defer`, so it exists only once the document is parsed:
-       deferred scripts run just before DOMContentLoaded. */
     addEventListener('DOMContentLoaded', function () { if (window.lucide) lucide.createIcons(); });
     var root = document.documentElement, last = 0;
     function mark() { root.classList.toggle('nav-scrolled', window.scrollY > 8); }
@@ -616,6 +387,22 @@ html:has(body.has-subnav) { scroll-padding-top: 7.75rem; }
       }
       last = y;
     }, { passive: true });
+    var dd = document.querySelector('.nav-dropdown');
+    var btn = dd && dd.querySelector('button[aria-haspopup]');
+    if (dd && btn) {
+      function setOpen(open) {
+        dd.classList.toggle('open', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      }
+      btn.addEventListener('click', function (e) { e.stopPropagation(); setOpen(!dd.classList.contains('open')); });
+      document.addEventListener('click', function (e) { if (!dd.contains(e.target)) setOpen(false); });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && (dd.classList.contains('open') || dd.contains(document.activeElement))) {
+          setOpen(false);
+          btn.focus();
+        }
+      });
+    }
   })();
 </script>
 <!-- nav:end -->
@@ -624,236 +411,261 @@ html:has(body.has-subnav) { scroll-padding-top: 7.75rem; }
 <style>
 /* homepage v6 — page-scoped; brand tokens mirror /assets/brand/brand.css */
 .v6{
-
-&{
   --navy:#13296B; --deep:#0D1D4F; --purple:#6B2178; --lilac:#C9A6D6;
   --slate:#3E4C6B; --paper:#F3F5FA; --white:#FFFFFF; --rule:#D9DEEA; --muted:#AAB6D6;
+  font:17px/1.6 'Inter',system-ui,-apple-system,sans-serif;
+  color:var(--slate);
+  background:var(--white);
 }
-*{box-sizing:border-box;margin:0;padding:0}
-&{font:17px/1.6 Arial,Helvetica,sans-serif;color:var(--slate);background:var(--white)}
-h1,h2,h3{font-family:'Liberation Serif','Times New Roman',serif;font-weight:700;color:var(--navy)}
-a{color:inherit}
-:focus-visible{outline:3px solid var(--lilac);outline-offset:3px;border-radius:4px}
-.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+.v6 *{box-sizing:border-box;margin:0;padding:0}
+.v6 h1,.v6 h2,.v6 h3{font-family:'Liberation Serif','Times New Roman',serif;font-weight:700;color:var(--navy)}
+.v6 a{color:inherit}
+.v6 :focus-visible{outline:3px solid var(--lilac);outline-offset:3px;border-radius:4px}
+.v6 .wrap{max-width:1200px;margin:0 auto;padding:0 32px}
 
-.flag{display:inline-block;font-size:12px;color:#7A5A00;background:#FFF4D6;padding:1px 6px;border-radius:4px;margin-top:6px}
-
-/* header */
-
-
-
-
-
-.btn{display:inline-block;font:700 15px Arial,sans-serif;padding:13px 22px;border-radius:6px;text-decoration:none;border:0;cursor:pointer}
-.btn-p{background:var(--purple);color:#fff}
-.btn-l{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
+.v6 .btn{display:inline-flex;align-items:center;gap:8px;font:600 15px 'Inter',system-ui,sans-serif;padding:13px 22px;border-radius:8px;text-decoration:none;border:0;cursor:pointer;transition:background .2s ease,color .2s ease,border-color .2s ease}
+.v6 .btn-p{background:var(--purple);color:#fff}
+.v6 .btn-l{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
+.v6 .btn-l:hover{background:rgba(255,255,255,.08)}
 
 /* hero */
-.hero{background:var(--navy);color:#fff;padding:64px 0 96px}
-.hero .grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
-.hero h1{color:#fff;font-size:clamp(44px,5.4vw,76px);line-height:1.02;letter-spacing:-.015em;margin:24px 0 28px}
-.hero p{font-size:20px;line-height:1.55;color:#DCE3F5;max-width:30em;margin-bottom:36px}
-.hero .ctas{display:flex;gap:14px;flex-wrap:wrap}
+.v6 .heroA{background:var(--navy);color:#fff;padding:128px 0 88px}
+.v6 .heroA .grid{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+.v6 .heroA h1{color:#fff;font-size:clamp(42px,4.8vw,68px);line-height:1.04;letter-spacing:-.015em;margin-bottom:22px}
+.v6 .heroA p{font-size:19px;line-height:1.58;color:#DCE3F5;max-width:32em;margin-bottom:30px}
+.v6 .heroA .ctas{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:28px}
+/* on navy, purple is 1.36:1 — use the site rule (chrome.css .cta-on-navy): lilac with navy text */
+.v6 .heroA .btn-p{background:var(--lilac);color:var(--navy)}
+.v6 .heroA .btn-p:hover{background:#fff}
+.v6 .pillars{display:flex;flex-wrap:wrap;gap:10px;padding-top:22px;border-top:1px solid rgba(255,255,255,.14)}
+.v6 .pillars a{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.04);font-size:13.5px;font-weight:500;color:#E8EDF8;text-decoration:none;transition:background .2s ease,border-color .2s ease}
+.v6 .pillars a:hover{background:rgba(201,166,214,.16);border-color:var(--lilac);color:#fff}
 
-/* the ledger: the one memorable thing */
-.ledger{background:var(--deep);border-radius:14px;padding:24px 24px 8px;color:#DCE3F5;font-size:15px}
-.ledger .top{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:16px;border-bottom:1px solid rgba(255,255,255,.12)}
-.ledger .count{font-family:'Liberation Serif',serif;font-size:40px;color:#fff;line-height:1}
-.ledger .count small{display:block;font:14px Arial,sans-serif;color:var(--muted);margin-top:6px}
-.ledger .you{text-align:right}
-.ledger .you .count{color:var(--lilac)}
-.ledger ul{list-style:none}
-.ledger li{display:grid;grid-template-columns:1fr auto;gap:16px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.08)}
-.ledger li span.done{color:var(--muted);font-size:14px;white-space:nowrap}
-.ledger li b{color:#fff;font-weight:700}
-.ledger li.ex{background:var(--white);color:var(--slate);border-radius:10px;padding:16px;margin:10px -8px;border:0}
-.ledger li.ex b{color:var(--navy)}
-.ledger li.ex .why{display:block;font-size:14px;margin-top:4px}
-.ledger li.ex .acts{display:flex;gap:8px;align-items:center}
-.ledger li.ex button{font:700 14px Arial,sans-serif;border-radius:6px;padding:9px 14px;cursor:pointer;border:0}
-.ledger li.ex .ok{background:var(--purple);color:#fff}
-.ledger li.ex .edit{background:var(--paper);color:var(--navy)}
-.ledger .foot{font-size:13px;color:var(--muted);padding:12px 0}
-@media (prefers-reduced-motion:no-preference){
-  .ledger li.new{animation:in .5s ease-out both}
-  
-}
+.v6 .callwin{background:var(--deep);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.v6 .callwin .vid{background:#1B3480;border-radius:14px;display:flex;align-items:center;justify-content:center;position:relative;aspect-ratio:3/2;overflow:hidden}
+.v6 .callwin .vid .poster-img,.v6 .callwin .vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%;border-radius:14px}
+.v6 .callwin .livepill{position:absolute;top:14px;left:14px;z-index:2;font-size:13px;background:rgba(13,29,79,.72);color:#fff;padding:4px 11px;border-radius:999px}
+.v6 .callwin [hidden]{display:none}
+.v6 .callwin .cctl{display:flex;gap:10px;align-items:center;flex-wrap:wrap;align-self:flex-start}
+.v6 .callwin .clang{display:flex;gap:6px}
+.v6 .callwin .clang button{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 12px;font:600 13px 'Inter',system-ui,sans-serif;cursor:pointer}
+.v6 .callwin .clang button[aria-pressed="true"]{background:var(--lilac);color:var(--navy);border-color:var(--lilac)}
+.v6 .callwin .sound{align-self:flex-start;background:var(--lilac);color:var(--navy);border:0;border-radius:8px;padding:9px 14px;font:600 14px 'Inter',system-ui,sans-serif;cursor:pointer}
+.v6 .callwin .sound:hover{background:#fff}
 
 /* sections */
-section{padding:112px 0}
-section h2{font-size:clamp(34px,3.6vw,52px);line-height:1.08;letter-spacing:-.01em;max-width:18em}
-section .lead{font-size:19px;max-width:36em;margin:20px 0 56px}
+.v6 section{padding:104px 0}
+.v6 section h2{font-size:clamp(34px,3.6vw,52px);line-height:1.08;letter-spacing:-.01em;max-width:18em}
+.v6 section .lead{font-size:18.5px;line-height:1.6;max-width:38em;margin:18px 0 48px}
+
+/* why xentovia + CEO intro */
+.v6 .why{background:var(--paper)}
+.v6 .why-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:center}
+.v6 .why .lead{margin-bottom:28px}
+.v6 .why-pts{list-style:none;display:grid;gap:16px;border-top:1px solid var(--rule);padding-top:24px}
+.v6 .why-pts li{font-size:15.5px;line-height:1.55}
+.v6 .why-pts b{color:var(--navy);font-weight:600}
+.v6 .xv-intro{position:relative;overflow:hidden;border-radius:16px;background:var(--navy);border:1px solid var(--rule);box-shadow:0 20px 44px -28px rgba(19,41,107,.45)}
+.v6 .xv-intro video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:var(--navy)}
+.v6 .xv-intro-play{position:absolute;left:16px;bottom:16px;display:inline-flex;align-items:center;gap:10px;padding:10px 16px;border-radius:999px;background:var(--purple);color:#fff;border:1.5px solid rgba(255,255,255,.85);font:600 14px 'Inter',system-ui,sans-serif;cursor:pointer;box-shadow:0 8px 24px rgba(13,29,79,.45);transition:background .2s ease,transform .2s ease}
+.v6 .xv-intro-play:hover{background:#571A62;transform:translateY(-1px)}
+.v6 .xv-intro-play[hidden]{display:none}
+.v6 .intro-cap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px;font-size:14px;color:var(--slate)}
+.v6 .intro-cap a{color:var(--purple);font-weight:600;text-decoration:underline;text-underline-offset:3px}
 
 /* processes: tabs */
-.proc{display:grid;grid-template-columns:280px 1fr;gap:56px}
-.tabs{display:flex;flex-direction:column;border-left:2px solid var(--rule)}
-.tabs button{all:unset;cursor:pointer;padding:14px 20px;margin-left:-2px;border-left:2px solid transparent;font-size:18px;color:var(--slate)}
-.tabs button[aria-selected=true]{border-left-color:var(--purple);color:var(--navy);font-weight:700}
-.panel{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--rule);border-radius:14px;overflow:hidden}
-.panel > div{padding:36px}
-.panel .before{background:var(--paper)}
-.panel h3{font-size:15px;font-family:Arial,sans-serif;color:var(--slate);font-weight:700;margin-bottom:14px}
-.panel .after h3{color:var(--purple)}
-.panel p.big{font-family:'Liberation Serif',serif;font-size:26px;line-height:1.3;color:var(--navy)}
-.panel .before p.big{color:var(--slate)}
-.panel .sees{grid-column:1/-1;border-top:1px solid var(--rule);font-size:16px;padding:22px 36px}
-.panel .sees b{color:var(--navy)}
+.v6 .proc{display:grid;grid-template-columns:280px 1fr;gap:56px}
+.v6 .tabs{display:flex;flex-direction:column;border-left:2px solid var(--rule)}
+.v6 .tabs button{all:unset;box-sizing:border-box;cursor:pointer;padding:14px 20px;margin-left:-2px;border-left:2px solid transparent;font-size:17px;color:var(--slate)}
+.v6 .tabs button:hover{color:var(--navy)}
+.v6 .tabs button[aria-selected=true]{border-left-color:var(--purple);color:var(--navy);font-weight:700}
+.v6 .panel{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--rule);border-radius:14px;overflow:hidden}
+.v6 .panel > div{padding:36px}
+.v6 .panel .before{background:var(--paper)}
+.v6 .panel h3{font-size:14px;font-family:'Inter',system-ui,sans-serif;color:var(--slate);font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin-bottom:14px}
+.v6 .panel .after h3{color:var(--purple)}
+.v6 .panel p.big{font-family:'Liberation Serif',serif;font-size:26px;line-height:1.3;color:var(--navy)}
+.v6 .panel .before p.big{color:var(--slate)}
+.v6 .panel .sees{grid-column:1/-1;border-top:1px solid var(--rule);font-size:16px;padding:22px 36px;background:var(--white)}
+.v6 .panel .sees b{color:var(--navy)}
 
-/* platforms: asymmetric, not a card kit */
-.plat{background:var(--paper)}
-.pgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;grid-template-rows:auto auto;gap:24px}
-.p{background:var(--white);border-radius:14px;padding:36px}
-.p h3{font-size:30px;margin-bottom:12px}
-.p .unit{margin-top:20px;padding-top:16px;border-top:1px solid var(--rule);font-size:15px}
-.p .unit b{color:var(--purple)}
-.p.main{grid-row:1/3;background:var(--navy);color:#DCE3F5;display:flex;flex-direction:column}
-.p.main h3{color:#fff;font-size:40px}
-.p.main .chans{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0}
-.p.main .chans span{border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:6px 14px;font-size:14px;color:#fff}
-.p.main .unit{margin-top:auto;border-top-color:rgba(255,255,255,.15)}
-.p.main .unit b{color:var(--lilac)}
-.p.ops{grid-column:2/4;display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}
-.p .ph{display:block;margin:-36px -36px 24px;border-radius:14px 14px 0 0;overflow:hidden}
-.p .ph picture{display:block}
-.p .ph img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
-.p.main .ph{display:grid;gap:2px}
-.p.main .ph img{aspect-ratio:12/5;object-position:50% 35%}
-.p.ops .self{font-family:'Liberation Serif',serif;font-size:26px;color:var(--navy);line-height:1.25}
+/* capabilities */
+.v6 .caps{background:var(--paper)}
+.v6 .capgrid{display:grid;grid-template-columns:1.2fr 1fr;gap:56px;align-items:start}
+.v6 .feature{background:var(--white);border:1px solid var(--rule);border-radius:16px;padding:40px}
+.v6 .feature h3{font-size:34px;line-height:1.12;margin-bottom:14px}
+.v6 .feature .pages{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
+.v6 .feature .pg{background:#fff;border:1px solid var(--rule);border-radius:10px;padding:16px;font-size:14px;min-height:150px}
+.v6 .feature .pg.hand{font-family:'Liberation Serif',serif;font-style:italic;color:#5b4a2e;background:#FBF8F1;line-height:1.9}
+.v6 .feature .pg table{width:100%;font-size:13px;border-collapse:collapse}
+.v6 .feature .pg td{padding:4px 6px;border-bottom:1px solid var(--rule)}
+.v6 .feature .pg td.f{background:#FFF4D6}
+.v6 .feature .facts{margin-top:22px;font-size:15px}
+.v6 .capsl{list-style:none;border-top:1px solid var(--rule)}
+.v6 .capsl li{padding:18px 0;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:1fr auto;gap:12px;align-items:baseline}
+.v6 .capsl b{display:block;color:var(--navy);font:700 21px 'Liberation Serif',serif;margin-bottom:2px}
+.v6 .capsl em{font-style:normal;font-size:13px;font-weight:700;color:var(--purple);white-space:nowrap}
+.v6 .capsl em.req{color:var(--slate);font-weight:500}
+
+/* scale: operations board */
+.v6 .scale{background:var(--deep);color:#DCE3F5}
+.v6 .scale h2{color:#fff}
+.v6 .scale .grid{display:grid;grid-template-columns:1fr 1.25fr;gap:56px;align-items:center}
+.v6 .scale .big{font:700 84px/1 'Liberation Serif',serif;color:#fff;margin-top:28px}
+.v6 .scale .big small{display:block;font:15px 'Inter',system-ui,sans-serif;color:var(--muted);margin-top:10px}
+.v6 .ops-board{background:var(--navy);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:20px 24px}
+.v6 .ops-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.12);font-size:13px;color:var(--muted);font-weight:600;letter-spacing:.03em;text-transform:uppercase}
+.v6 .ops-list{list-style:none}
+.v6 .ops-list li{display:grid;grid-template-columns:108px 1fr auto;gap:14px;align-items:center;padding:13px 10px;border-bottom:1px solid rgba(255,255,255,.08);border-radius:8px;font-size:14.5px;transition:background .25s ease}
+.v6 .ops-list li:last-child{border-bottom:0}
+.v6 .ops-list li.active{background:rgba(201,166,214,.14)}
+.v6 .ops-city{color:#fff;font-weight:600;white-space:nowrap}
+.v6 .ops-desc{color:#DCE3F5}
+.v6 .ops-tag{font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.08);color:var(--lilac);white-space:nowrap}
+.v6 .ops-tag.flag-t{background:#FFF4D6;color:#7A5A00}
+
+/* platforms */
+.v6 .plat{background:var(--paper)}
+.v6 .pgrid{display:grid;grid-template-columns:1.35fr 1fr 1fr;grid-template-rows:auto auto;gap:24px}
+.v6 .p{background:var(--white);border:1px solid var(--rule);border-radius:14px;padding:34px;display:flex;flex-direction:column}
+.v6 .p h3{font-size:30px;margin-bottom:12px}
+.v6 .p > p{margin-bottom:20px}
+.v6 .p .unit{margin-top:auto;padding-top:18px;border-top:1px solid var(--rule);font-size:15px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.v6 .p.ops .unit{margin-top:20px}
+.v6 .p .unit b{color:var(--purple);font-weight:600}
+.v6 .p .plink{color:var(--navy);font-weight:600;font-size:14px;text-decoration:none;white-space:nowrap}
+.v6 .p .plink:hover{color:var(--purple);text-decoration:underline;text-underline-offset:3px}
+.v6 .p.main{grid-row:1/3;background:var(--navy);border-color:transparent;color:#DCE3F5}
+.v6 .p.main h3{color:#fff;font-size:38px}
+.v6 .p.main .chans{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}
+.v6 .p.main .chans span{border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:5px 13px;font-size:13.5px;color:#fff}
+.v6 .p.main .unit{margin-top:auto;border-top-color:rgba(255,255,255,.16)}
+.v6 .p.main .unit b{color:var(--lilac)}
+.v6 .p.main .plink{color:#fff}
+.v6 .p.main .plink:hover{color:var(--lilac)}
+.v6 .p.ops{grid-column:2/4;display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}
+.v6 .p .ph{display:block;margin:-34px -34px 24px;border-radius:13px 13px 0 0;overflow:hidden}
+.v6 .p .ph picture{display:block}
+.v6 .p .ph img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:50% 30%}
+.v6 .p.ops .self{font-family:'Liberation Serif',serif;font-size:26px;color:var(--navy);line-height:1.25}
 
 /* proof */
-.proof{background:var(--deep);color:#DCE3F5}
-.proof h2{color:#fff}
-.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:48px;margin:8px 0 72px}
-.nums > div{border-top:2px solid var(--lilac);padding-top:20px}
-.nums .n{font-family:'Liberation Serif',serif;font-size:56px;color:#fff;line-height:1}
-.nums .l{font-size:16px;margin-top:10px}
-dl{display:grid;grid-template-columns:repeat(2,1fr);gap:36px 64px}
-dt{font-family:'Liberation Serif',serif;font-size:24px;color:#fff;margin-bottom:6px}
-dd{font-size:16px;max-width:32em}
-dd a{color:var(--lilac)}
+.v6 .proof{background:var(--deep);color:#DCE3F5}
+.v6 .proof h2{color:#fff}
+.v6 dl{display:grid;grid-template-columns:repeat(2,1fr);gap:36px 64px}
+.v6 dt{font-family:'Liberation Serif',serif;font-size:24px;color:#fff;margin-bottom:6px}
+.v6 dd{font-size:16px;max-width:32em}
+.v6 dd a{color:var(--lilac)}
 
 /* built on */
-.built ul{list-style:none;border-top:1px solid var(--rule)}
-.built li a{display:grid;grid-template-columns:240px 1fr auto;gap:24px;align-items:baseline;padding:24px 0;border-bottom:1px solid var(--rule);text-decoration:none}
-.built li strong{font-family:'Liberation Serif',serif;font-size:28px;color:var(--navy)}
-.built li em{font-style:normal;font-size:14px;color:var(--purple)}
-.built li a:hover strong{text-decoration:underline;text-decoration-thickness:2px}
+.v6 .built{background:var(--white)}
+.v6 .built ul{list-style:none;border-top:1px solid var(--rule)}
+.v6 .built li a{display:grid;grid-template-columns:240px 1fr auto;gap:24px;align-items:baseline;padding:24px 0;border-bottom:1px solid var(--rule);text-decoration:none}
+.v6 .built li strong{font-family:'Liberation Serif',serif;font-size:28px;color:var(--navy)}
+.v6 .built li em{font-style:normal;font-size:14px;font-weight:600;color:var(--purple)}
+.v6 .built li a:hover strong{text-decoration:underline;text-decoration-thickness:2px}
 
 /* close */
-.close{background:var(--purple);color:#F3E6F6;padding:96px 0}
-.close h2{color:#fff;font-size:clamp(34px,3.6vw,52px);line-height:1.08}
-.close .row{display:flex;justify-content:space-between;align-items:end;gap:40px;flex-wrap:wrap}
-.close p{font-size:19px;max-width:30em;margin-top:16px}
-.close .btn{background:#fff;color:var(--purple)}
+.v6 .close{background:var(--purple);color:#F3E6F6;padding:88px 0}
+.v6 .close h2{color:#fff;font-size:clamp(34px,3.6vw,52px);line-height:1.08}
+.v6 .close .row{display:flex;justify-content:space-between;align-items:end;gap:40px;flex-wrap:wrap}
+.v6 .close p{font-size:18.5px;max-width:32em;margin-top:16px}
+.v6 .close .btn{background:#fff;color:var(--purple)}
+.v6 .close .btn:hover{background:#F3E6F6}
 
+/* company / leadership — unified in v6 */
+.v6 .company{background:var(--paper)}
+.v6 .leaders{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;max-width:780px}
+.v6 .leader{background:var(--white);border:1px solid var(--rule);border-radius:14px;padding:28px;display:flex;align-items:center;gap:20px}
+.v6 .leader img{width:88px;height:88px;border-radius:50%;object-fit:cover;object-position:50% 20%;border:2px solid var(--rule);flex-shrink:0}
+.v6 .leader h3{font-size:22px;margin-bottom:2px}
+.v6 .leader .role{font-size:14px;font-weight:600;color:var(--purple);margin-bottom:8px}
+.v6 .leader a{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;color:var(--slate);text-decoration:none}
+.v6 .leader a:hover{color:var(--purple)}
+.v6 .founder-note{margin-top:28px;max-width:780px;background:var(--white);border:1px solid var(--rule);border-radius:14px;padding:24px 28px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.v6 .founder-note p{font-size:15.5px;max-width:36em}
+.v6 .founder-note b{color:var(--navy);display:block;font-size:17px;margin-bottom:4px}
+.v6 .founder-links{display:flex;gap:18px;font-size:14px;font-weight:600;color:var(--navy)}
+.v6 .founder-links a{display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+.v6 .founder-links a:hover{color:var(--purple)}
 
+/* live voice call dialog */
+.v6 .call{position:fixed;right:24px;bottom:96px;width:360px;background:var(--deep);border-radius:16px;color:#DCE3F5;box-shadow:0 20px 50px rgba(7,16,44,.55),0 0 0 1px rgba(255,255,255,.14);overflow:hidden;z-index:40;display:none}
+.v6 .call.open{display:block}
+.v6 .call .vid{height:300px;background:#1B3480;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;font-size:14px;text-align:center;padding:16px;position:relative}
+.v6 .call .face{width:120px;height:120px;border-radius:50%;background:url(/assets/video/mira-hi-poster.jpg?v=2) 50% 30%/cover;color:transparent}
+.v6 .call .say{background:rgba(0,0,0,.35);border-radius:8px;padding:10px 12px;color:#fff;font-size:15px}
+.v6 .call .ctl{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:14px 16px;font-size:13.5px}
+.v6 .call .end{background:#B3261E;color:#fff;border:0;border-radius:8px;padding:8px 13px;font:600 13.5px 'Inter',system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.v6 .call .langs{display:flex;gap:5px;flex-wrap:wrap}
+.v6 .call .langs span{border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:2px 8px;font-size:12px}
+.v6 .call .guard{font-size:12px;color:var(--muted);padding:0 16px 14px}
 
 @media (max-width:900px){
-  
-  .hero .grid,.proc,.panel,.pgrid,.p.ops,dl,.nums{grid-template-columns:1fr}
-  .p.main{grid-row:auto}.p.ops{grid-column:auto}
-  .tabs{flex-direction:row;overflow-x:auto;border-left:0;border-bottom:2px solid var(--rule)}
-  .tabs button{border-left:0;border-bottom:2px solid transparent;margin:0 0 -2px;white-space:nowrap}
-  .tabs button[aria-selected=true]{border-bottom-color:var(--purple)}
-  .built li a{grid-template-columns:1fr}
-  section{padding:72px 0}
+  .v6 .wrap{padding:0 20px}
+  .v6 .heroA{padding:104px 0 64px}
+  .v6 .heroA .grid,.v6 .why-grid,.v6 .proc,.v6 .panel,.v6 .pgrid,.v6 .p.ops,.v6 dl,.v6 .scale .grid,.v6 .capgrid,.v6 .feature .pages,.v6 .leaders{grid-template-columns:1fr;gap:32px}
+  .v6 .p.main{grid-row:auto}.v6 .p.ops{grid-column:auto}
+  .v6 .tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;border-left:0}
+  .v6 .tabs button{margin-left:0;border-left:0;border:1px solid var(--rule);border-radius:8px;padding:10px 12px;font-size:14.5px;text-align:left;background:var(--white)}
+  .v6 .tabs button[aria-selected=true]{border-color:var(--purple);background:var(--paper);color:var(--navy)}
+  .v6 .built li a{grid-template-columns:1fr;gap:6px}
+  .v6 .ops-list li{grid-template-columns:1fr auto;gap:6px 12px}
+  .v6 .ops-city{grid-column:1/-1;font-size:13px;color:var(--lilac)}
+  .v6 section{padding:68px 0}
+  .v6 .close{padding:64px 0}
 }
-
-.call{position:fixed;right:24px;bottom:96px;width:360px;background:var(--deep);border-radius:16px;color:#DCE3F5;box-shadow:0 0 0 1px rgba(255,255,255,.12);overflow:hidden;z-index:10;display:none}
-.call.open{display:block}
-.call .vid{height:300px;background:#1B3480;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;font-size:14px;text-align:center;padding:16px}
-.call .face{width:120px;height:120px;border-radius:50%;background:#2A4596;display:flex;align-items:center;justify-content:center;font:700 48px 'Liberation Serif',serif;color:#fff;background:url(/assets/video/mira-hi-poster.jpg?v=2) 50% 30%/cover;color:transparent}
-.call .say{background:rgba(0,0,0,.25);border-radius:8px;padding:10px 12px;color:#fff;font-size:15px}
-.call .ctl{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;font-size:14px}
-.call .end{background:#B3261E;color:#fff;border:0;border-radius:6px;padding:9px 14px;font:700 14px Arial,sans-serif;cursor:pointer}
-.call .langs{display:flex;gap:6px}.call .langs span{border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:3px 10px;font-size:13px}
-.call .guard{font-size:12px;color:var(--muted);padding:0 16px 14px}
-@media (max-width:600px){.call{left:12px;right:12px;width:auto;bottom:84px}}
-
-/* hero A */
-.heroA{background:var(--navy);color:#fff;padding:136px 0 96px}
-.heroA .grid{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:center}
-.heroA h1{color:#fff;font-size:clamp(44px,5.2vw,72px);line-height:1.02;letter-spacing:-.015em;margin-bottom:24px}
-.heroA p{font-size:20px;color:#DCE3F5;max-width:28em;margin-bottom:32px}
-.heroA .ctas{display:flex;gap:14px;flex-wrap:wrap}
-/* on navy, purple is 1.36:1 — use the site rule (chrome.css .cta-on-navy): lilac with navy text */
-.heroA .btn-p{background:var(--lilac);color:var(--navy)}
-.heroA .btn-p:hover{background:#fff}
-.callwin{background:var(--deep);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:14px}
-.callwin .vid{background:#1B3480;border-radius:14px;display:flex;align-items:center;justify-content:center;position:relative;min-height:320px}
-.callwin .face{width:160px;height:160px;border-radius:50%;background:#2A4596;display:flex;align-items:center;justify-content:center;font:700 64px 'Liberation Serif',serif;color:#fff}
-.callwin .wave{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);display:flex;gap:4px;align-items:flex-end;height:28px}
-.callwin .wave i{width:4px;height:6px;background:var(--lilac);border-radius:2px}
-.callwin .livepill{position:absolute;top:14px;left:14px;font-size:13px;background:rgba(0,0,0,.3);padding:4px 10px;border-radius:999px}
-.callwin [hidden]{display:none}
-.callwin .cctl{display:flex;gap:10px;align-items:center;flex-wrap:wrap;align-self:flex-start}.callwin .clang{display:flex;gap:6px}.callwin .clang button{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 12px;font:600 13px Arial,sans-serif;cursor:pointer}.callwin .clang button[aria-pressed="true"]{background:var(--lilac);color:var(--navy);border-color:var(--lilac)}
-.callwin .sound{align-self:flex-start;background:var(--lilac);color:var(--navy);border:0;border-radius:6px;padding:9px 14px;font:700 14px Arial,sans-serif;cursor:pointer}
-.callwin .vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:14px}
-.callwin .vid .livepill,.callwin .vid .note2{z-index:1}
-.callwin .note2{position:absolute;bottom:14px;right:14px;font-size:12px;color:var(--muted)}
-.callwin .capt{min-height:56px;font-size:17px;color:#fff}
-.callwin .capt .who{color:var(--lilac);font-size:13px;display:block}
-.callwin .acts{display:flex;gap:8px;flex-wrap:wrap;min-height:34px}
-.callwin .acts span{background:#fff;color:var(--navy);font-size:13px;font-weight:700;padding:7px 12px;border-radius:999px}
-@media (prefers-reduced-motion:no-preference){
- .callwin .wave i{animation:w 1s ease-in-out infinite}
- .callwin .wave i:nth-child(2){animation-delay:.15s}.callwin .wave i:nth-child(3){animation-delay:.3s}.callwin .wave i:nth-child(4){animation-delay:.45s}.callwin .wave i:nth-child(5){animation-delay:.6s}
- .callwin .acts span{animation:pop .4s ease-out both}
- .city i::after{animation:ring 2.4s ease-out infinite}
+@media (max-width:600px){
+  .v6 .call{left:12px;right:12px;width:auto;bottom:84px}
 }
-
-
-/* scale: control room */
-.scale{background:var(--deep);color:#DCE3F5}
-.scale h2{color:#fff}
-.scale .grid{display:grid;grid-template-columns:1fr 1.3fr;gap:56px;align-items:center}
-.scale .big{font:700 84px/1 'Liberation Serif',serif;color:#fff;margin-top:28px}
-.scale .big small{display:block;font:15px Arial;color:var(--muted);margin-top:8px}
-.map{position:relative;background:var(--navy);border-radius:18px;height:460px}
-.city{position:absolute;font-size:12px;color:var(--muted);transform:translate(-50%,-50%);text-align:center}
-.city i{display:block;width:12px;height:12px;border-radius:50%;background:var(--lilac);margin:0 auto 4px;position:relative}
-.city i::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid var(--lilac);opacity:0}
-
-.tick{position:absolute;left:16px;right:16px;bottom:16px;background:var(--deep);border-radius:10px;padding:10px 14px;font-size:14px;color:#fff;min-height:42px}
-@media (max-width:900px){.heroA .grid,.scale .grid{grid-template-columns:1fr}.map{height:380px}}
-
-.caps{background:var(--white)}
-.capgrid{display:grid;grid-template-columns:1.2fr 1fr;gap:56px}
-.feature{background:var(--paper);border-radius:16px;padding:40px}
-.feature h3{font-size:36px;line-height:1.1;margin-bottom:14px}
-.feature .pages{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
-.feature .pg{background:#fff;border:1px solid var(--rule);border-radius:10px;padding:16px;font-size:14px;min-height:150px}
-.feature .pg.hand{font-family:'Liberation Serif',serif;font-style:italic;color:#5b4a2e;background:#FBF8F1;line-height:1.9}
-.feature .pg table{width:100%;font-size:13px;border-collapse:collapse}
-.feature .pg td{padding:4px 6px;border-bottom:1px solid var(--rule)}
-.feature .pg td.f{background:#FFF4D6}
-.feature .facts{margin-top:22px;font-size:15px}
-.capsl{list-style:none;border-top:1px solid var(--rule)}
-.capsl li{padding:18px 0;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:1fr auto;gap:12px;align-items:baseline}
-.capsl b{display:block;color:var(--navy);font:700 21px 'Liberation Serif',serif}
-.capsl em{font-style:normal;font-size:13px;font-weight:700;color:var(--purple);white-space:nowrap}
-.capsl em.req{color:var(--slate);font-weight:400}
-@media (max-width:900px){.capgrid,.feature .pages{grid-template-columns:1fr}}
-
-}
-@keyframes in{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
-@keyframes w{0%,100%{height:6px}50%{height:28px}}
-@keyframes pop{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
-@keyframes ring{from{transform:scale(1);opacity:1}to{transform:scale(3.4);opacity:0}}
 </style>
 <div class="v6">
 <div class="heroA" id="hero"><div class="wrap grid">
   <div>
-    <h1>Meet the agent that takes your calls.</h1>
-    <p>She speaks your customers’ language (English, Arabic, Hindi and more), books the appointment, logs the lead and hands the hard ones to your team, at enterprise volume. Talk to her now.</p>
-    <div class="ctas"><button class="btn btn-p" id="talk" aria-controls="call" aria-expanded="false">Talk to Mira</button><a class="btn btn-l" href="/#contact">Book a demo</a></div>
+    <h1>Agentic AI that runs your operations.</h1>
+    <p>AI agents that answer calls in your customers’ languages, read and digitise documents, prepare customs filings, and record site evidence at enterprise volume. Your teams approve only the exceptions.</p>
+    <div class="ctas"><button class="btn btn-p" id="talk" aria-controls="call" aria-expanded="false">Talk to Mira</button><a class="btn btn-l" href="/#contact">Book a Demo</a></div>
+    <div class="pillars" aria-label="Platforms">
+      <a href="/xentovox/">Front Desk &amp; Voice &rarr;</a>
+      <a href="/xentoaxar/">Document &amp; Customs AI &rarr;</a>
+      <a href="#platforms">Vision &amp; Business Ops &rarr;</a>
+    </div>
   </div>
   <div class="callwin" aria-label="Recorded example of an agent on a call">
-    <div class="vid" id="heroVid" data-clip="/assets/video/mira-en.mp4?v=1" data-poster="/assets/video/mira-en-poster.jpg?v=1" data-clip-hi="/assets/video/mira-hi.mp4?v=2" data-poster-hi="/assets/video/mira-hi-poster.jpg?v=2" data-clip-ar="/assets/video/mira-ar.mp4?v=1" data-poster-ar="/assets/video/mira-ar-poster.jpg?v=1"><span class="livepill">● Mira, AI agent</span><div class="face">X</div><div class="wave"><i></i><i></i><i></i><i></i><i></i></div><span class="note2">AI agent</span></div>
-    <div class="capt" id="capt" aria-live="polite"></div>
-    <div class="acts" id="acts"></div>
+    <div class="vid" id="heroVid" data-clip="/assets/video/mira-en.mp4?v=1" data-poster="/assets/video/mira-en-poster.jpg?v=1" data-clip-hi="/assets/video/mira-hi.mp4?v=2" data-poster-hi="/assets/video/mira-hi-poster.jpg?v=2" data-clip-ar="/assets/video/mira-ar.mp4?v=1" data-poster-ar="/assets/video/mira-ar-poster.jpg?v=1"><span class="livepill">● Mira, AI agent</span><img class="poster-img" src="/assets/video/mira-en-poster.jpg" width="960" height="640" alt="Mira, Xentovia’s AI agent"></div>
+    <div class="cctl" id="heroCtl"></div>
   </div>
 </div></div>
+
+<section class="why" id="why"><div class="wrap why-grid">
+  <div>
+    <h2>We ship production AI — not pitch decks.</h2>
+    <p class="lead">Xentovia is an enterprise agentic AI company. Alongside our autonomous agents, we build applied AI platforms for documents and computer vision — already running on live operational volume, with human approval on every exception.</p>
+    <ul class="why-pts">
+      <li><b>Agentic workflows + applied AI</b> — Autonomous voice and inbox agents paired with production document extraction and vision models.</li>
+      <li><b>Human control by design</b> — Agents execute the routine volume; your teams review only flagged exceptions, linked to the source.</li>
+      <li><b>Proven in 30 days</b> — Start on one high-volume process using your real calls, documents, or cameras.</li>
+    </ul>
+  </div>
+  <div>
+    <div class="xv-intro">
+      <video id="intro-video" width="1280" height="720" playsinline preload="none"
+             poster="/assets/videos/xentovia-intro-poster.webp"
+             aria-label="Introduction from A V Ramachandran, co-founder and CEO of Xentovia">
+        <source src="/assets/videos/xentovia-intro-720.mp4" type="video/mp4">
+        <track kind="captions" srclang="en" label="English" src="/assets/videos/xentovia-intro.en.vtt">
+      </video>
+      <button type="button" class="xv-intro-play" aria-label="Play the 90-second CEO introduction with sound">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5z"/></svg>
+        <span>Play 90-second intro</span>
+      </button>
+    </div>
+    <div class="intro-cap">
+      <span>A V Ramachandran, Co-Founder &amp; CEO</span>
+      <a href="https://www.youtube.com/watch?v=PEJJ3InN1bA" target="_blank" rel="noopener">Watch on YouTube</a>
+    </div>
+  </div>
+</div></section>
 
 <section id="how-it-works"><div class="wrap">
   <h2>The process stays yours. The volume doesn't.</h2>
@@ -868,9 +680,9 @@ dd a{color:var(--lilac)}
       <button role="tab" aria-selected="false" data-i="5">Records and archives</button>
     </div>
     <div class="panel" role="tabpanel" id="panel">
-      <div class="before"><h3>Today</h3><p class="big" id="b"></p></div>
-      <div class="after"><h3>With Xentovia</h3><p class="big" id="a"></p></div>
-      <div class="sees"><b>What your team sees: </b><span id="s"></span></div>
+      <div class="before"><h3>Today</h3><p class="big" id="b">Queues at peak, missed calls after hours, callers who hang up.</p></div>
+      <div class="after"><h3>With Xentovia</h3><p class="big" id="a">Every call answered in the caller's language, day and night. Bookings made in your system.</p></div>
+      <div class="sees"><b>What your team sees: </b><span id="s">Only calls the agent could not resolve, with the transcript and what the caller wanted.</span></div>
     </div>
   </div>
 </div></section>
@@ -901,15 +713,21 @@ dd a{color:var(--lilac)}
 </div></section>
 
 <section class="scale" id="scale"><div class="wrap grid">
-  <div><h2>Thousands of tasks. Every city. Right now.</h2><p class="lead" style="color:#DCE3F5;margin-bottom:0">Agents answer, read and record across your operations. Your teams see only what needs them.</p>
-    <div class="big" id="big">0<small>tasks in an example day of agent work</small></div></div>
-  <div class="map" aria-hidden="true">
-    <div class="city" style="left:30%;top:18%"><i></i>Delhi</div><div class="city" style="left:22%;top:31%"><i></i>Jaipur</div>
-    <div class="city" style="left:44%;top:27%"><i></i>Lucknow</div><div class="city" style="left:70%;top:38%"><i></i>Kolkata</div>
-    <div class="city" style="left:14%;top:44%"><i></i>Ahmedabad</div><div class="city" style="left:18%;top:57%"><i></i>Mumbai</div>
-    <div class="city" style="left:28%;top:61%"><i></i>Pune</div><div class="city" style="left:42%;top:58%"><i></i>Hyderabad</div>
-    <div class="city" style="left:33%;top:74%"><i></i>Bengaluru</div><div class="city" style="left:47%;top:74%"><i></i>Chennai</div>
-    <div class="tick" id="tick"></div>
+  <div>
+    <h2>Thousands of tasks. Every branch. Every shift.</h2>
+    <p class="lead" style="color:#DCE3F5;margin-bottom:0">Agents answer, read and record across your operations. Your teams see only what needs them.</p>
+    <div class="big" id="big">4,812<small>tasks handled in an example enterprise day</small></div>
+  </div>
+  <div class="ops-board" aria-label="Example daily agent operations across cities">
+    <div class="ops-head"><span>Example operational feed</span><span>Exceptions routed to staff</span></div>
+    <ul class="ops-list" id="opsList">
+      <li class="active"><span class="ops-city">Mumbai</span><span class="ops-desc">Call answered in Marathi, booking confirmed</span><span class="ops-tag">Handled</span></li>
+      <li><span class="ops-city">Delhi</span><span class="ops-desc">Supplier invoice extracted against PO</span><span class="ops-tag flag-t">1 field flagged</span></li>
+      <li><span class="ops-city">Dubai</span><span class="ops-desc">Arabic enquiry qualified on WhatsApp</span><span class="ops-tag">Routed</span></li>
+      <li><span class="ops-city">Chennai</span><span class="ops-desc">Shipping bill drafted from packing list</span><span class="ops-tag">Drafted</span></li>
+      <li><span class="ops-city">Pune</span><span class="ops-desc">Quarry truck 41 logged and weighed at gate</span><span class="ops-tag">Sealed</span></li>
+      <li><span class="ops-city">Bengaluru</span><span class="ops-desc">Handwritten land register page digitised</span><span class="ops-tag flag-t">Review ready</span></li>
+    </ul>
   </div>
 </div></section>
 
@@ -918,16 +736,30 @@ dd a{color:var(--lilac)}
   <p class="lead">Priced on work done at volume, not on seats.</p>
   <div class="pgrid">
     <div class="p main">
-      <div class="ph"><picture><source srcset="/assets/images/home/calls.webp" type="image/webp"><img src="/assets/images/home/calls.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="Receptionist at a resort front desk greeting a guest"></picture><picture><source srcset="/assets/images/home/whatsapp.webp" type="image/webp"><img src="/assets/images/home/whatsapp.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="Salesperson smiling as she replies to a message on her phone"></picture></div>
+      <div class="ph"><picture><source srcset="/assets/images/home/calls.webp" type="image/webp"><img src="/assets/images/home/calls.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="Receptionist at a resort front desk greeting a guest"></picture></div>
       <h3>Front Desk</h3>
       <p>One agent that answers every channel your customers use, books and qualifies, and hands over with the full conversation.</p>
       <div class="chans"><span>Voice</span><span>WhatsApp</span><span>Web chat</span><span>Video</span><span>Multilingual</span></div>
-      <div class="unit"><b>Priced per conversation handled</b></div>
+      <div class="unit"><b>Priced per conversation handled</b><a class="plink" href="/xentovox/">Explore Front Desk &rarr;</a></div>
     </div>
-    <div class="p"><div class="ph"><picture><source srcset="/assets/images/home/documents.webp" type="image/webp"><img src="/assets/images/home/documents.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="Hand holding a phone over a stack of printed invoices on a desk"></picture></div><h3>Document AI</h3><p>Invoices, forms, handwritten registers and dictation become checked, structured data. Every field links to where it was read.</p><div class="unit"><b>Per document</b></div></div>
-    <div class="p"><div class="ph"><picture><source srcset="/assets/images/home/camera.webp" type="image/webp"><img src="/assets/images/home/camera.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="Security camera overlooking trucks in a stone quarry yard"></picture></div><h3>Vision AI</h3><p>Your existing cameras detect, count and keep a tamper-evident record.</p><div class="unit"><b>Per camera, per month</b></div></div>
+    <div class="p">
+      <div class="ph"><picture><source srcset="/assets/images/home/documents.webp" type="image/webp"><img src="/assets/images/home/documents.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="Hand holding a phone over a stack of printed invoices on a desk"></picture></div>
+      <h3>Document AI</h3>
+      <p>Invoices, forms, handwritten registers and dictation become checked, structured data. Every field links to where it was read.</p>
+      <div class="unit"><b>Per document</b><a class="plink" href="/xentoaxar/">Explore Document AI &rarr;</a></div>
+    </div>
+    <div class="p">
+      <div class="ph"><picture><source srcset="/assets/images/home/camera.webp" type="image/webp"><img src="/assets/images/home/camera.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="Security camera overlooking trucks in a stone quarry yard"></picture></div>
+      <h3>Vision AI</h3>
+      <p>Your existing cameras detect, count and keep a tamper-evident record.</p>
+      <div class="unit"><b>Per camera, per month</b><a class="plink" href="/#contact">Discuss deployment &rarr;</a></div>
+    </div>
     <div class="p ops">
-      <div><h3>Business Ops</h3><p>HR letters with e-sign, hiring and expenses. Staff ask in plain words instead of learning new screens.</p><div class="unit"><b>Per employee, per month</b></div></div>
+      <div>
+        <h3>Business Ops</h3>
+        <p>HR letters with e-sign, hiring and expenses. Staff ask in plain words instead of learning new screens.</p>
+        <div class="unit"><b>Per employee, per month</b><a class="plink" href="/#contact">Discuss deployment &rarr;</a></div>
+      </div>
       <p class="self">We run Xentovia's own hiring, HR and accounts on it.</p>
     </div>
   </div>
@@ -960,14 +792,55 @@ dd a{color:var(--lilac)}
   <a class="btn" href="/#contact">Start a 30-day pilot</a>
 </div></div>
 
+<section class="company" id="company"><div class="wrap">
+  <h2>The team behind Xentovia</h2>
+  <p class="lead">Decades of global enterprise leadership paired with hands-on AI engineering.</p>
+  <div class="leaders">
+    <div class="leader">
+      <img src="assets/team/avr.jpg" width="88" height="88" loading="lazy" decoding="async" alt="A V Ramachandran">
+      <div>
+        <h3>A V Ramachandran</h3>
+        <div class="role">CEO &amp; Co-Founder</div>
+        <a href="https://www.linkedin.com/in/ramachandran-a-v-aa2a80408" target="_blank" rel="noopener noreferrer" aria-label="A V Ramachandran on LinkedIn">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.15 1.45-2.15 2.95v5.66H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.62 0 4.28 2.38 4.28 5.48v6.26zM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14zm1.78 13.02H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg>
+          LinkedIn
+        </a>
+      </div>
+    </div>
+    <div class="leader">
+      <img src="assets/team/rd.jpg" width="88" height="88" loading="lazy" decoding="async" alt="Rajnee Dubey">
+      <div>
+        <h3>Rajnee Dubey</h3>
+        <div class="role">COO &amp; Co-Founder</div>
+        <a href="https://www.linkedin.com/in/rajnee-dubey-96929072/" target="_blank" rel="noopener noreferrer" aria-label="Rajnee Dubey on LinkedIn">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.15 1.45-2.15 2.95v5.66H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.62 0 4.28 2.38 4.28 5.48v6.26zM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14zm1.78 13.02H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg>
+          LinkedIn
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="founder-note">
+    <p><b>Enterprise experience meets engineering depth.</b>We build production systems, not prototypes.</p>
+    <div class="founder-links">
+      <a href="https://www.linkedin.com/company/xentovia-ai" target="_blank" rel="noopener noreferrer">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.15 1.45-2.15 2.95v5.66H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.62 0 4.28 2.38 4.28 5.48v6.26zM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14zm1.78 13.02H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg>
+        LinkedIn
+      </a>
+      <a href="mailto:sales@xentovia.ai">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="15" height="15" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        sales@xentovia.ai
+      </a>
+    </div>
+  </div>
+</div></section>
+
 <div class="call" id="call" role="dialog" aria-label="Voice call with Mira, Xentovia’s AI agent">
   <div class="vid" id="callVid"><div class="face">X</div><div id="callStatus" aria-live="polite">Connecting you to Mira…</div><div class="say" id="callNote" hidden></div></div>
-  <div class="ctl"><div class="langs"><span>हिंदी</span><span>English</span></div><span id="tmr">3:00 left</span><button class="end" id="end">End call</button></div>
+  <div class="ctl"><div class="langs"><span>English</span><span lang="ar" dir="rtl">العربية</span><span lang="hi">हिंदी</span></div><span id="tmr">3:00 left</span><button class="end" id="end">End call</button></div>
   <div class="guard">You are talking to an AI agent. The call ends after 3 minutes.</div>
 </div>
 </div>
 <script>
-
 const P=[
  ["Queues at peak, missed calls after hours, callers who hang up.","Every call answered in the caller's language, day and night. Bookings made in your system.","Only calls the agent could not resolve, with the transcript and what the caller wanted."],
  ["Leads from ads, web and WhatsApp spread across inboxes and spreadsheets.","Every enquiry captured, qualified and routed to the right desk within seconds.","A ready lead, with why it scored the way it did."],
@@ -979,34 +852,52 @@ const P=[
 const tabs=[...document.querySelectorAll('[role=tab]')];
 function show(i){tabs.forEach((t,j)=>t.setAttribute('aria-selected',j===i));
  document.getElementById('b').textContent=P[i][0];document.getElementById('a').textContent=P[i][1];document.getElementById('s').textContent=P[i][2];}
-tabs.forEach((t,i)=>t.addEventListener('click',()=>show(i)));show(0);
+tabs.forEach((t,i)=>{
+ t.addEventListener('click',()=>show(i));
+ t.addEventListener('keydown',e=>{
+  let next=null;
+  if(e.key==='ArrowDown'||e.key==='ArrowRight')next=(i+1)%tabs.length;
+  else if(e.key==='ArrowUp'||e.key==='ArrowLeft')next=(i-1+tabs.length)%tabs.length;
+  if(next!==null){e.preventDefault();tabs[next].focus();show(next);}
+ });
+});
+
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const L=[["Caller","Hi, I’d like to see the doctor tomorrow morning."],["Agent","Of course. The doctor is free at 11. Shall I book it?"],["Caller","Yes, please."],["Agent","Done. I’ve sent the confirmation on WhatsApp."]];
-const A=["Patient matched","Slot held, Thu 11:00","Appointment booked","WhatsApp confirmation sent"];
-let li=0;function stepA(){const c=document.getElementById('capt'),a=document.getElementById('acts');
- c.innerHTML='<span class="who">'+L[li][0]+'</span>'+L[li][1];if(li===0)a.innerHTML='';
- const x=document.createElement('span');x.textContent=A[li];a.appendChild(x);li=(li+1)%L.length}
 // Recorded clip: set data-clip (and data-poster) on #heroVid to a self-hosted MP4. Muted, loops only while on screen.
-const HV=document.getElementById('heroVid'),clip=HV&&HV.dataset.clip;
-if(clip){const v=document.createElement('video');v.src=clip;if(HV.dataset.poster)v.poster=HV.dataset.poster;v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('aria-label','Mira, Xentovia’s AI agent, introducing herself in English');
- HV.querySelector('.face').remove();HV.querySelector('.wave').remove();HV.appendChild(v);
- const cw=HV.closest('.callwin');cw.querySelector('.capt').hidden=true;cw.querySelector('.acts').hidden=true;
+const HV=document.getElementById('heroVid'),clip=HV&&HV.dataset.clip,heroCtl=document.getElementById('heroCtl');
+if(clip&&heroCtl){
+ const v=document.createElement('video');
+ v.src=clip;
+ if(HV.dataset.poster)v.poster=HV.dataset.poster;
+ v.muted=true;v.loop=true;v.playsInline=true;v.preload='metadata';
+ v.setAttribute('aria-label','Mira, Xentovia’s AI agent, introducing herself in English');
+ const posterImg=HV.querySelector('.poster-img');
+ if(posterImg)posterImg.remove();
+ HV.appendChild(v);
  const sb=document.createElement('button');sb.type='button';sb.className='sound';sb.textContent='Turn sound on';
  sb.addEventListener('click',()=>{v.muted=!v.muted;sb.textContent=v.muted?'Turn sound on':'Turn sound off';if(!v.muted){v.currentTime=0;v.play().catch(()=>{})}});
- cw.querySelector('.capt').after(sb);
+ heroCtl.appendChild(sb);
  const CL={en:[HV.dataset.clip,HV.dataset.poster,'English'],hi:[HV.dataset.clipHi,HV.dataset.posterHi,'Hindi'],ar:[HV.dataset.clipAr,HV.dataset.posterAr,'Arabic']};
- if(CL.hi[0]){const lg=document.createElement('div');lg.className='clang';lg.setAttribute('role','group');lg.setAttribute('aria-label','Clip language');
-  [['en','English'],['ar','العربية'],['hi','हिंदी']].filter(([k])=>CL[k][0]).forEach(([k,t])=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.lang=k;if(k==='ar')b.dir='rtl';b.setAttribute('aria-pressed',k==='en'?'true':'false');
+ if(CL.hi[0]){
+  const lg=document.createElement('div');lg.className='clang';lg.setAttribute('role','group');lg.setAttribute('aria-label','Clip language');
+  [['en','English'],['ar','العربية'],['hi','हिंदी']].filter(([k])=>CL[k][0]).forEach(([k,t])=>{
+   const b=document.createElement('button');b.type='button';b.textContent=t;b.lang=k;if(k==='ar')b.dir='rtl';b.setAttribute('aria-pressed',k==='en'?'true':'false');
    b.addEventListener('click',()=>{if(b.getAttribute('aria-pressed')==='true')return;lg.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
-    const [src,pos,name]=CL[k];v.poster=pos||'';v.src=src;v.setAttribute('aria-label','Mira, Xentovia’s AI agent, introducing herself in '+name);v.currentTime=0;v.play().catch(()=>{})});lg.appendChild(b)});
-  const row=document.createElement('div');row.className='cctl';sb.before(row);row.append(sb,lg)}
- if(!reduce&&'IntersectionObserver' in window){new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?v.play().catch(()=>{}):v.pause()),{threshold:.3}).observe(v)}}
-if(!clip){if(reduce){L.forEach(()=>stepA())}else{stepA();setInterval(stepA,2600)}}
-const EV=["Mumbai: call answered in Marathi, booking made","Delhi: invoice read, 1 field flagged for review","Bengaluru: web enquiry qualified, routed to sales","Pune: truck 41 logged out, record sealed","Chennai: shipping bill drafted from documents","Hyderabad: WhatsApp lead captured at 2:14 am"];
-let n=0,e=0;const big=document.getElementById('big'),tick=document.getElementById('tick');
-const setBig=v=>big.firstChild.nodeValue=v.toLocaleString('en-IN');
-if(reduce){setBig(4812)}else{setInterval(()=>{n+=3+Math.floor(Math.random()*9);setBig(4700+n)},400)}
-const stepB=()=>{tick.textContent=EV[e];e=(e+1)%EV.length};stepB();if(!reduce)setInterval(stepB,2200);
+    const [src,pos,name]=CL[k];v.poster=pos||'';v.src=src;v.setAttribute('aria-label','Mira, Xentovia’s AI agent, introducing herself in '+name);v.currentTime=0;v.play().catch(()=>{})});
+   lg.appendChild(b);
+  });
+  heroCtl.appendChild(lg);
+ }
+ if(!reduce&&'IntersectionObserver' in window){new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?v.play().catch(()=>{}):v.pause()),{threshold:.3}).observe(v)}
+}
+
+// Gentle highlight cycle on the operational feed (static content stays visible without JS or under reduced motion)
+const opsRows=[...document.querySelectorAll('#opsList li')];
+if(opsRows.length&&!reduce){
+ let oi=0;
+ setInterval(()=>{opsRows[oi].classList.remove('active');oi=(oi+1)%opsRows.length;opsRows[oi].classList.add('active')},2600);
+}
+
 // ── Live call window ──────────────────────────────────────────────────────
 // Redeems a public, origin-locked embed token for a short-lived LiveKit join
 // token, then joins our own LiveKit server. Plays the agent's audio, and its
@@ -1019,7 +910,7 @@ let tm=null,room=null,media=[];
 function loadLK(){return window.LivekitClient?Promise.resolve():new Promise((ok,no)=>{const sc=document.createElement('script');
  sc.src='/assets/vendor/livekit-client-2.22.3.umd.js';sc.onload=ok;sc.onerror=()=>no(new Error('load'));document.head.appendChild(sc)})}
 function say(t){st.textContent=t}
-function fallback(msg){say(msg);note.hidden=false;note.innerHTML='<a href="/#contact" style="color:#fff;text-decoration:underline">Book a demo instead</a>'}
+function fallback(msg){say(msg);note.hidden=false;note.innerHTML='<a href="/#contact" style="color:#fff;text-decoration:underline">Book a Demo instead</a>'}
 function endCall(){clearInterval(tm);tm=null;if(room){room.disconnect();room=null}media.forEach(m=>m.remove());media=[];
  const v=cv.querySelector('video');if(v)v.remove();cv.querySelector('.face').hidden=false;
  call.classList.remove('open');talk.setAttribute('aria-expanded','false');talk.disabled=false;talk.focus()}
@@ -1059,113 +950,13 @@ document.getElementById('end').addEventListener('click',endCall);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&call.classList.contains('open'))endCall()});
 </script>
 
-    <section id="company" class="relative py-14 lg:py-20 xv-light">
-      <div class="max-w-7xl mx-auto px-6">
-
-        <!-- Section Header -->
-        <div class="text-center mb-10">
-          <p class="animate-on-scroll text-sm font-semibold text-brand-400 uppercase tracking-widest mb-3">Why Xentovia</p>
-          <h2 class="animate-on-scroll text-4xl sm:text-5xl font-extrabold text-white tracking-tight mb-4">
-            We don't just talk about AI agents. <span class="gradient-text">We ship them.</span>
-          </h2>
-          <p class="animate-on-scroll text-lg text-slate-400 max-w-2xl mx-auto">
-            Xentovia Tech builds agentic AI systems that are in production &mdash; not pitch decks.
-          </p>
-        </div>
-
-        <!-- Founder introduction: self-hosted, click to play with sound; nothing loads before the click -->
-        <style>
-          .xv-intro { position: relative; overflow: hidden; border-radius: 1rem; background: var(--xv-navy); border: 1px solid rgba(var(--xv-navy-rgb), 0.14); }
-          .xv-intro video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: var(--xv-navy); }
-          .xv-intro-play {
-            position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
-            width: 76px; height: 76px; border-radius: 999px;
-            display: flex; align-items: center; justify-content: center;
-            background: var(--xv-purple); color: var(--xv-white);
-            border: 2px solid var(--xv-white); cursor: pointer;
-          }
-          .xv-intro-play[hidden] { display: none; }
-          @media (max-width: 640px) { .xv-intro-play { width: 56px; height: 56px; } }
-          .xv-intro-play:hover { background: var(--xv-purple-hover); }
-          .xv-intro-play:focus-visible { outline: 3px solid var(--xv-lilac); outline-offset: 3px; }
-        </style>
-        <div class="animate-on-scroll max-w-3xl mx-auto mb-12">
-          <div class="xv-intro">
-            <video id="intro-video" width="1280" height="720" controls playsinline preload="none"
-                   poster="/assets/videos/xentovia-intro-poster.webp"
-                   aria-label="Introduction from A V Ramachandran, co-founder and CEO of Xentovia">
-              <source src="/assets/videos/xentovia-intro-720.mp4" type="video/mp4">
-              <track kind="captions" srclang="en" label="English" src="/assets/videos/xentovia-intro.en.vtt">
-            </video>
-            <button type="button" class="xv-intro-play" hidden aria-label="Play the introduction with sound">
-              <svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5z"/></svg>
-            </button>
-          </div>
-          <p class="mt-4 text-center text-sm text-slate-400">A 90-second introduction from our co-founder and CEO.</p>
-          <p class="mt-1 text-center text-sm"><a href="https://www.youtube.com/watch?v=PEJJ3InN1bA" target="_blank" rel="noopener" class="text-brand-400 underline underline-offset-2 hover:text-brand-300">Watch on YouTube</a></p>
-        </div>
-
-
-        <!-- Leadership -->
-        <div class="text-center mb-10">
-          <p class="animate-on-scroll text-sm font-semibold text-brand-400 uppercase tracking-widest mb-3">Leadership</p>
-          <h3 class="animate-on-scroll text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-            The team behind <span class="gradient-text">Xentovia</span>
-          </h3>
-        </div>
-        <div class="animate-on-scroll max-w-3xl mx-auto mb-10 grid md:grid-cols-2 gap-6">
-          <div class="glass rounded-2xl p-8 flex flex-col items-center text-center gap-4">
-            <img src="assets/team/avr.jpg" alt="A V Ramachandran" class="w-28 h-28 rounded-full object-cover ring-2 ring-brand-500/30 flex-shrink-0">
-            <div>
-              <h3 class="text-xl font-bold text-white">A V Ramachandran</h3>
-              <p class="text-sm text-brand-400 font-medium">CEO &amp; Co-Founder</p>
-            </div>
-            <a href="https://www.linkedin.com/in/ramachandran-a-v-aa2a80408" target="_blank" rel="noopener noreferrer" aria-label="A V Ramachandran on LinkedIn" class="text-slate-400 hover:text-brand-400 transition-colors">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.15 1.45-2.15 2.95v5.66H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.62 0 4.28 2.38 4.28 5.48v6.26zM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14zm1.78 13.02H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg>
-            </a>
-          </div>
-          <div class="glass rounded-2xl p-8 flex flex-col items-center text-center gap-4">
-            <img src="assets/team/rd.jpg" alt="Rajnee Dubey" class="w-28 h-28 rounded-full object-cover ring-2 ring-brand-500/30 flex-shrink-0">
-            <div>
-              <h3 class="text-xl font-bold text-white">Rajnee Dubey</h3>
-              <p class="text-sm text-brand-400 font-medium">COO &amp; Co-Founder</p>
-            </div>
-            <a href="https://www.linkedin.com/in/rajnee-dubey-96929072/" target="_blank" rel="noopener noreferrer" aria-label="Rajnee Dubey on LinkedIn" class="text-slate-400 hover:text-brand-400 transition-colors">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.15 1.45-2.15 2.95v5.66H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.62 0 4.28 2.38 4.28 5.48v6.26zM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14zm1.78 13.02H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg>
-            </a>
-          </div>
-        </div>
-
-        <!-- Founder Note -->
-        <div class="animate-on-scroll glass rounded-2xl p-8 max-w-3xl mx-auto text-center">
-          <p class="text-lg text-white font-semibold mb-3">Enterprise experience meets engineering depth.</p>
-          <p class="text-sm text-slate-400 leading-relaxed mb-5">
-            Decades of global business leadership paired with a hands-on AI engineering team.
-            We build production systems, not prototypes.
-          </p>
-          <div class="flex items-center justify-center gap-6 text-sm text-slate-400">
-            <a href="https://www.linkedin.com/company/xentovia-ai" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors flex items-center gap-1.5">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.15 1.45-2.15 2.95v5.66H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.62 0 4.28 2.38 4.28 5.48v6.26zM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14zm1.78 13.02H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg>
-              LinkedIn
-            </a>
-            <a href="mailto:sales@xentovia.ai" class="hover:text-white transition-colors flex items-center gap-1.5">
-              <i data-lucide="mail" class="w-4 h-4"></i>
-              sales@xentovia.ai
-            </a>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-
     <!-- ── Contact CTA ── -->
     <section id="contact" class="ct">
       <style>
-        .ct{background:#0D1D4F;color:#DCE3F5;padding:112px 0}
+        .ct{background:#0D1D4F;color:#DCE3F5;padding:104px 0}
         .ct .wrap{max-width:1200px;margin:0 auto;padding:0 32px}
         .ct h2{font:700 clamp(34px,3.6vw,52px)/1.08 'Liberation Serif','Times New Roman',serif;color:#fff;max-width:18em;letter-spacing:-.01em}
-        .ct .lead{font-size:19px;max-width:36em;margin:20px 0 56px;color:#DCE3F5}
+        .ct .lead{font-size:18.5px;max-width:36em;margin:18px 0 48px;color:#DCE3F5}
         .ct .grid2{display:grid;grid-template-columns:1fr 1.2fr;gap:32px}
         .ct .pane{background:#13296B;border-radius:16px;padding:36px}
         .ct .pane h3{font:700 28px/1.2 'Liberation Serif','Times New Roman',serif;color:#fff;margin-bottom:10px}
@@ -1173,30 +964,30 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&call.classList.cont
         .ct .mira{display:flex;align-items:center;gap:16px;margin-bottom:22px}
         .ct .mira img{width:72px;height:72px;border-radius:50%;object-fit:cover;object-position:50% 25%}
         .ct .mira b{display:block;color:#fff;font-size:17px}
-        .ct .btnl{display:inline-block;background:#C9A6D6;color:#13296B;font:700 15px Arial,sans-serif;padding:13px 22px;border-radius:6px;border:0;cursor:pointer}
+        .ct .btnl{display:inline-block;background:#C9A6D6;color:#13296B;font:600 15px 'Inter',system-ui,sans-serif;padding:13px 22px;border-radius:8px;border:0;cursor:pointer}
         .ct .btnl:hover{background:#fff}
         .ct form{display:grid;gap:12px}
         .ct .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-        .ct input,.ct textarea{width:100%;padding:13px 14px;border-radius:8px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);color:#fff;font:15px Arial,sans-serif}
+        .ct input,.ct textarea{width:100%;padding:13px 14px;border-radius:8px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);color:#fff;font:15px 'Inter',system-ui,sans-serif}
         .ct input::placeholder,.ct textarea::placeholder{color:#AAB6D6}
         .ct input:focus,.ct textarea:focus{outline:2px solid #C9A6D6;outline-offset:1px}
-        .ct button[type=submit]{background:#C9A6D6;color:#13296B;font:700 15px Arial,sans-serif;padding:14px;border:0;border-radius:6px;cursor:pointer}
+        .ct button[type=submit]{background:#C9A6D6;color:#13296B;font:600 15px 'Inter',system-ui,sans-serif;padding:14px;border:0;border-radius:8px;cursor:pointer}
         .ct button[type=submit]:hover{background:#fff}
         .ct .small{font-size:13px;color:#AAB6D6}
-        @media (max-width:900px){.ct .grid2,.ct .two{grid-template-columns:1fr}.ct{padding:72px 0}}
+        @media (max-width:900px){.ct .wrap{padding:0 20px}.ct .grid2,.ct .two{grid-template-columns:1fr}.ct{padding:68px 0}}
       </style>
       <div class="wrap">
         <h2>Talk to Mira, or book a demo with our team.</h2>
         <p class="lead">Talk to our agent right now, or tell us about the process and our team will set up a demo on your real volume.</p>
         <div class="grid2">
           <div class="pane">
-            <div class="mira"><img src="/assets/video/mira-en-poster.jpg" alt="Mira, Xentovia’s AI agent"><div><b>Mira</b><span class="small">Xentovia’s AI agent. English, Arabic, Hindi</span></div></div>
+            <div class="mira"><img src="/assets/video/mira-en-poster.jpg" width="72" height="72" loading="lazy" decoding="async" alt="Mira, Xentovia’s AI agent"><div><b>Mira</b><span class="small">Xentovia’s AI agent. English, Arabic, Hindi</span></div></div>
             <h3>Talk to Mira now</h3>
             <p>Ask her anything about how agents would handle your calls, enquiries or documents. A 3-minute voice call in your browser.</p>
             <button type="button" class="btnl" id="talk2">Talk to Mira</button>
           </div>
           <div class="pane">
-            <h3>Book a demo</h3>
+            <h3>Book a Demo</h3>
             <p>Tell us the process you want to hand over. We respond within 24 hours.</p>
             <form id="contact-form" novalidate>
               <div class="two">
@@ -1213,7 +1004,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&call.classList.cont
                   <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
                 </label>
               </div>
-              <button type="submit">Request a demo</button>
+              <button type="submit">Book a Demo</button>
               <p id="contact-status" role="status" aria-live="polite" class="text-sm text-slate-300 hidden"></p>
             </form>
           </div>
@@ -1226,7 +1017,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&call.classList.cont
   <!-- ── Footer ── -->
 <!-- footer:start — generated by tools/build-chrome.mjs from partials/footer.html, do not edit -->
 <footer class="site-footer relative z-10 border-t border-white/5">
-  <div class="max-w-7xl mx-auto px-6 py-16">
+  <div class="max-w-7xl mx-auto px-6 pt-16 pb-24 md:py-16">
     <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8 lg:gap-12 mb-12">
 
       <div class="col-span-2 md:col-span-4 lg:col-span-1">
@@ -1237,15 +1028,15 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&call.classList.cont
           Agentic AI for Enterprise.
         </p>
         <a href="mailto:sales@xentovia.ai" class="inline-flex items-center gap-2 text-sm text-slate-400 hover:text-white transition-colors">
-          <i data-lucide="mail" class="w-3.5 h-3.5"></i>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="w-3.5 h-3.5"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
           sales@xentovia.ai
         </a>
         <a href="tel:+918065535500" class="flex items-center gap-2 mt-2 text-sm text-slate-400 hover:text-white transition-colors">
-          <i data-lucide="phone" class="w-3.5 h-3.5"></i>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="w-3.5 h-3.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
           +91 80 6553 5500
         </a>
         <a href="https://wa.me/918065535500" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 mt-2 text-sm text-slate-400 hover:text-white transition-colors">
-          <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="w-3.5 h-3.5"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
           WhatsApp us
         </a>
       </div>
@@ -1298,7 +1089,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&call.classList.cont
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.15 1.45-2.15 2.95v5.66H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.62 0 4.28 2.38 4.28 5.48v6.26zM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14zm1.78 13.02H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg>
         </a>
         <a href="mailto:sales@xentovia.ai" class="text-slate-400 hover:text-white transition-colors" aria-label="Email">
-          <i data-lucide="mail" class="w-4 h-4"></i>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="w-4 h-4"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
         </a>
       </div>
     </div>
@@ -1326,80 +1117,22 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&call.classList.cont
 <!-- footer:end -->
 
   <script>
-    // ── Initialize Lucide Icons ──
-    addEventListener('DOMContentLoaded', function () { lucide.createIcons(); });  // lucide loads with defer
-
-    // ── Scroll Reveal ──
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry, i) => {
-          if (entry.isIntersecting) {
-            setTimeout(() => entry.target.classList.add('visible'), i * 80);
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
-    );
-    document.querySelectorAll('.animate-on-scroll').forEach(el => observer.observe(el));
-
-    // ── Ambient video loops ──
-    // Muted loops play only while on screen. With reduced motion (or if the browser
-    // refuses autoplay) nothing moves: the poster and native controls stay.
-    (function () {
-      var loops = document.querySelectorAll('[data-loop]');
-      if (!loops.length || !('IntersectionObserver' in window)) return;
-      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          var video = entry.target;
-          if (!entry.isIntersecting) { video.pause(); return; }
-          if (video.dataset.userPaused === 'true') return;
-          var started = video.play();
-          if (started && started.catch) started.catch(function () {
-            video.controls = true;
-            var btn = video.parentNode.querySelector('.xv-loop-toggle');
-            if (btn) btn.hidden = true;
-            io.unobserve(video);
-          });
-        });
-      }, { threshold: 0.35 });
-
-      loops.forEach(function (wrap) {
-        var video = wrap.querySelector('video');
-        var btn = wrap.querySelector('.xv-loop-toggle');
-        if (!video || !btn) return;
-        video.muted = true;
-        video.controls = false;
-        btn.hidden = false;
-        function sync() {
-          btn.dataset.state = video.paused ? 'paused' : 'playing';
-          btn.setAttribute('aria-label', video.paused ? 'Play video' : 'Pause video');
-        }
-        btn.addEventListener('click', function () {
-          if (video.paused) { video.dataset.userPaused = 'false'; video.play(); }
-          else { video.dataset.userPaused = 'true'; video.pause(); }
-        });
-        video.addEventListener('play', sync);
-        video.addEventListener('pause', sync);
-        sync();
-        io.observe(video);
-      });
-    })();
-
-
-
-
-    // ── Founder introduction: a large play button over the poster; native controls do the rest ──
+    // ── Founder introduction: custom play button over poster; native controls appear on play ──
     (function () {
       var video = document.getElementById('intro-video');
       if (!video) return;
       var btn = video.parentNode.querySelector('.xv-intro-play');
       if (!btn) return;
-      btn.hidden = false;
-      btn.addEventListener('click', function () { video.play(); video.focus(); });
-      video.addEventListener('play', function () { btn.hidden = true; });
+      btn.addEventListener('click', function () {
+        video.controls = true;
+        btn.hidden = true;
+        video.play().catch(function () {});
+        video.focus();
+      });
+      video.addEventListener('play', function () {
+        video.controls = true;
+        btn.hidden = true;
+      });
     })();
 
     // ── Contact Form Handler ──

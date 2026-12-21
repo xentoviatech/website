@@ -14,6 +14,8 @@ html.nav-scrolled .nav-blur {
 }
 /* The dropdown sits over page content, so it needs an opaque base. */
 .site-nav .glass { background: var(--xv-navy-deep); }
+.nav-dropdown.open > .nav-dropdown-menu { opacity: 1; visibility: visible; }
+.nav-dropdown.open > button .nav-chevron { transform: rotate(180deg); }
 
 /* Primary CTA — defined here so the nav renders correctly on every page. */
 .cta-primary {
